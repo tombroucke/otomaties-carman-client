@@ -41,8 +41,7 @@ class Rental
                     'id' => $category['id'],
                     'slug' => $post->post_name,
                     'name' => $post->post_title,
-                    'singular' => get_field('singular', $post->ID) ?: mb_strtolower($post->post_title),
-                    'icon' => get_field('icon', $post->ID) ?: null,
+                    'singular' => mb_strtolower($post->post_title),
                     'icon_url' => $category['icon_black_url'] ?? null,
                     'min_price' => (float) ($category['min_price'] ?? 0),
                 ];

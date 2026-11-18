@@ -8,6 +8,8 @@ class ProductCategory extends PostType
 {
     public const POST_TYPE = 'carman_product_cat';
 
+    public const CARMAN_RESOURCE = 'product-categories';
+
     protected function singularName(): string
     {
         return __('Product category', 'otomaties-carman-client');
@@ -16,5 +18,15 @@ class ProductCategory extends PostType
     protected function pluralName(): string
     {
         return __('Product categories', 'otomaties-carman-client');
+    }
+
+    protected function args(): array
+    {
+        return [
+            ...parent::args(),
+            'labels' => [
+                'all_items' => $this->pluralName()
+            ]
+        ];
     }
 }

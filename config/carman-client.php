@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\Str;
+
 return [
 
     /*
@@ -18,6 +20,18 @@ return [
     'api_token' => env('CARMAN_API_TOKEN'),
 
     'company' => env('CARMAN_COMPANY'),
+
+    /*
+    |--------------------------------------------------------------------------
+    | Carman app
+    |--------------------------------------------------------------------------
+    |
+    | The url of the Carman app, used to link synced posts to their edit page.
+    | Defaults to the api url without the "/api/v1" part.
+    |
+    */
+
+    'app_url' => env('CARMAN_APP_URL', Str::before((string) env('CARMAN_API_URL'), '/api/')),
 
     /*
     |--------------------------------------------------------------------------

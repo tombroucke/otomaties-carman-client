@@ -8,6 +8,8 @@ class CarAccessory extends PostType
 {
     public const POST_TYPE = 'carman_car_accessory';
 
+    public const CARMAN_RESOURCE = 'car-accessories';
+
     protected function singularName(): string
     {
         return __('Accessory', 'otomaties-carman-client');
@@ -16,5 +18,15 @@ class CarAccessory extends PostType
     protected function pluralName(): string
     {
         return __('Accessories', 'otomaties-carman-client');
+    }
+
+    protected function args(): array
+    {
+        return [
+            ...parent::args(),
+            'labels' => [
+                'all_items' => $this->pluralName()
+            ]
+        ];
     }
 }

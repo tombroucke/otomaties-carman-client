@@ -17,4 +17,22 @@ class Location extends PostType
     {
         return __('Locations', 'otomaties-carman-client');
     }
+
+    /**
+     * Locations are managed in the company profile
+     */
+    protected function carmanPath(int $carmanId): string
+    {
+        return 'profile';
+    }
+
+    protected function args(): array
+    {
+        return [
+            ...parent::args(),
+            'labels' => [
+                'all_items' => $this->pluralName()
+            ]
+        ];
+    }
 }
