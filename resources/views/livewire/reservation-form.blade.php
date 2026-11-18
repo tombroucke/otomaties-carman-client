@@ -236,10 +236,13 @@
       </div>
 
       <div class="col-lg-5">
+        @php($estimateTargets = 'pickupDate, pickupHour, pickupMinute, returnDate, returnHour, returnMinute, insurance, addAccessory, removeAccessory, applyDiscountCode')
         <aside
           class="card bg-light border-0 rounded-5 overflow-hidden sticky-lg-top"
           style="top: 1rem"
           aria-live="polite"
+          wire:loading.attr="aria-busy"
+          wire:target="{{ $estimateTargets }}"
         >
           @if ($this->car['image'])
             <img
@@ -254,8 +257,12 @@
             @php($estimate = $this->estimate)
             @if ($estimate)
               <h2 class="h4 text-primary mb-3">
-                {{-- translators: %d: number of days --}}
-                {{ sprintf(_n('Estimated cost - %d day', 'Estimated cost - %d days', $estimate->days(), 'otomaties-carman-client'), $estimate->days()) }}
+                @if ($estimate->days())
+                  {{-- translators: %d: number of days --}}
+                  {{ sprintf(_n('Estimated cost - %d day', 'Estimated cost - %d days', $estimate->days(), 'otomaties-carman-client'), $estimate->days()) }}
+                @else
+                  {{ __('Estimated cost - half day', 'otomaties-carman-client') }}
+                @endif
               </h2>
 
               <div class="d-flex justify-content-between">
@@ -263,7 +270,7 @@
                 <span>{{ PriceTable::format($estimate->rentalPrice()) }}</span>
               </div>
 
-              @if ($estimate->insurance() || $estimate->accessories()->isNotEmpty())
+              @if ($estimate->insurance() || $estimate->accessories()->isNotEmpty() || $estimate->environmentalFee())
                 <hr class="border-primary">
                 @if ($estimate->insurance())
                   <div class="d-flex justify-content-between">
@@ -277,6 +284,12 @@
                     <span>{{ PriceTable::format($line['total']) }}</span>
                   </div>
                 @endforeach
+                @if ($estimate->environmentalFee())
+                  <div class="d-flex justify-content-between">
+                    <span>{{ __('Environmental fee', 'otomaties-carman-client') }}</span>
+                    <span>{{ PriceTable::format($estimate->environmentalFee()) }}</span>
+                  </div>
+                @endif
               @endif
 
               @if ($estimate->discount())
@@ -342,10 +355,27 @@
                   <dd class="col-4 text-end mb-0">{{ PriceTable::format($estimate->extraKmPrice()) }}</dd>
                 @endif
               </dl>
+            @elseif ($this->quoteFailed)
+              <h2 class="h4 text-primary mb-3">{{ __('Estimated cost', 'otomaties-carman-client') }}</h2>
+              <p class="mb-0">{{ __('The price could not be calculated, please try again later.', 'otomaties-carman-client') }}</p>
             @else
               <h2 class="h4 text-primary mb-3">{{ __('Estimated cost', 'otomaties-carman-client') }}</h2>
               <p class="mb-0">{{ __('Choose your pickup and return moment to see the estimated cost.', 'otomaties-carman-client') }}</p>
             @endif
+          </div>
+
+          <div
+            class="position-absolute top-0 start-0 w-100 h-100 align-items-center justify-content-center bg-light bg-opacity-75"
+            {{-- Above focused input group buttons (z-index: 5) --}}
+            style="z-index: 6"
+            wire:loading.flex
+            wire:target="{{ $estimateTargets }}"
+          >
+            <span
+              class="spinner-border text-primary"
+              aria-hidden="true"
+            ></span>
+            <span class="visually-hidden">{{ __('Loading...', 'otomaties-carman-client') }}</span>
           </div>
         </aside>
       </div>

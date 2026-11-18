@@ -5,48 +5,45 @@ namespace Otomaties\CarmanClient\Pricing;
 use Illuminate\Support\Collection;
 
 /**
- * Estimated cost of a reservation. Season prices are not taken into account, the final price is
- * calculated by Carman.
+ * Cost of a reservation, as quoted by Carman
  */
 class Estimate
 {
-    private ?array $rental;
-
     /**
-     * @param  array  $vehicle  A vehicle from Rental::vehicle()
-     * @param  array<int, array{accessory: array, quantity: int}>  $accessories
+     * @param  array  $quote  A quote from Client::quote()
+     * @param  array<int, array>  $accessories  Accessories from Rental::accessories(), keyed by Carman ID
      * @param  array|null  $insurance  An insurance from Rental::insurances()
-     * @param  float  $discountPercentage  Discount on the whole reservation
      */
     public function __construct(
-        private array $vehicle,
-        private int $days,
+        private array $quote,
         private array $accessories = [],
         private ?array $insurance = null,
-        private float $discountPercentage = 0,
-    ) {
-        $this->rental = PriceTable::lookup($vehicle['price_table'], $days);
-    }
+    ) {}
 
+    /**
+     * The number of rental days, 0 for a half day
+     */
     public function days(): int
     {
-        return $this->days;
+        return (int) $this->quote['day_count'];
     }
 
     public function rentalPrice(): float
     {
-        return $this->rental['price'] ?? 0.0;
+        return (float) $this->quote['rent'];
     }
 
     public function insurance(): ?array
     {
-        if (! $this->insurance) {
+        $line = $this->lineItems('insurance')->first();
+
+        if (! $line) {
             return null;
         }
 
         return [
-            'name' => $this->insurance['name'],
-            'total' => $this->insurance['is_free'] ? 0.0 : PriceTable::price($this->insurance['prices'], $this->days),
+            'name' => $this->insurance['name'] ?? $line['title'],
+            'total' => (float) $line['price'],
         ];
     }
 
@@ -55,58 +52,57 @@ class Estimate
      */
     public function accessories(): Collection
     {
-        return collect($this->accessories)
-            ->map(function (array $line) {
-                $accessory = $line['accessory'];
-                $price = $accessory['is_free'] ? 0.0 : PriceTable::price($accessory['prices'], $this->days);
-
-                if ($accessory['max_price'] !== null) {
-                    $price = min($price, $accessory['max_price']);
-                }
-
-                return [
-                    'name' => $accessory['name'],
-                    'quantity' => $line['quantity'],
-                    'total' => $price * $line['quantity'],
-                ];
-            })
+        return $this->lineItems('accessory')
+            ->map(fn (array $line) => [
+                'name' => $this->accessories[$line['linkable_id']]['name'] ?? $line['title'],
+                'quantity' => (int) $line['quantity'],
+                'total' => (float) $line['price'],
+            ])
             ->values();
+    }
+
+    public function environmentalFee(): float
+    {
+        return (float) $this->quote['environmental_fee'];
     }
 
     public function subtotal(): float
     {
-        return $this->rentalPrice()
-            + ($this->insurance()['total'] ?? 0)
-            + $this->accessories()->sum('total');
+        return (float) $this->quote['subtotal'];
     }
 
     public function discountPercentage(): float
     {
-        return $this->discountPercentage;
+        return (float) $this->quote['discount_percentage'];
     }
 
     public function discount(): float
     {
-        return round($this->subtotal() * $this->discountPercentage / 100, 2);
+        return (float) $this->quote['discount'];
     }
 
     public function total(): float
     {
-        return $this->subtotal() - $this->discount();
+        return (float) $this->quote['total'];
     }
 
     public function kmIncluded(): int
     {
-        return $this->rental['km_included'] ?? 0;
+        return (int) $this->quote['km_included'];
     }
 
     public function extraKmPrice(): float
     {
-        return $this->rental['extra_km_price'] ?? 0.0;
+        return (float) $this->quote['extra_km_price'];
     }
 
     public function deposit(): float
     {
-        return $this->vehicle['deposit'];
+        return (float) $this->quote['deposit'];
+    }
+
+    private function lineItems(string $type): Collection
+    {
+        return collect($this->quote['line_items'])->where('type', $type);
     }
 }

@@ -45,6 +45,12 @@ class ReservationForm extends Component
     #[Locked]
     public ?array $discount = null;
 
+    /**
+     * Whether Carman couldn't quote the price on the last render
+     */
+    #[Locked]
+    public bool $quoteFailed = false;
+
     public bool $isBusiness = false;
 
     public string $companyName = '';
@@ -248,28 +254,50 @@ class ReservationForm extends Component
     }
 
     /**
-     * The estimated cost, null as long as the rental period is incomplete
+     * The cost as quoted by Carman, null as long as the rental period is incomplete or when Carman can't be reached
      */
     #[Computed]
     public function estimate(): ?Estimate
     {
-        $days = $this->rentalDays();
-        if (! $days) {
+        $this->quoteFailed = false;
+
+        $pickup = $this->pickupMoment();
+        $return = $this->returnMoment();
+        if (! $this->rentalDays()) {
+            return null;
+        }
+
+        $insurance = $this->insurances->get((int) $this->insurance);
+
+        try {
+            $quote = app(Client::class)->quote([
+                'car_id' => $this->car['carman_id'],
+                'pickup_date' => $pickup->format('Y-m-d'),
+                'pickup_time' => $pickup->format('H:i'),
+                'dropoff_date' => $return->format('Y-m-d'),
+                'dropoff_time' => $return->format('H:i'),
+                'car_insurance_id' => $insurance['id'] ?? null,
+                'discount_code' => $this->discount['code'] ?? null,
+                'accessories' => collect($this->accessories)
+                    ->filter(fn (int $quantity, int $id) => $this->availableAccessories->has($id))
+                    ->map(fn (int $quantity, int $id) => [
+                        'car_accessory_id' => $id,
+                        'quantity' => $quantity,
+                    ])
+                    ->values()
+                    ->all(),
+            ]);
+        } catch (Throwable $e) {
+            report($e);
+            $this->quoteFailed = true;
+
             return null;
         }
 
         return new Estimate(
-            vehicle: $this->car,
-            days: $days,
-            accessories: collect($this->accessories)
-                ->filter(fn (int $quantity, int $id) => $this->availableAccessories->has($id))
-                ->map(fn (int $quantity, int $id) => [
-                    'accessory' => $this->availableAccessories->get($id),
-                    'quantity' => $quantity,
-                ])
-                ->all(),
-            insurance: $this->insurances->get((int) $this->insurance),
-            discountPercentage: $this->discount['discount_percentage'] ?? 0,
+            quote: $quote,
+            accessories: $this->availableAccessories->all(),
+            insurance: $insurance,
         );
     }
 

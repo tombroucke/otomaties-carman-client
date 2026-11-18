@@ -3,6 +3,7 @@
 namespace Otomaties\CarmanClient\Api;
 
 use Illuminate\Http\Client\PendingRequest;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
 
@@ -42,6 +43,22 @@ class Client
         }
 
         return $response->throw()->json('data');
+    }
+
+    /**
+     * Let Carman calculate the price of a reservation. Quotes are cached shortly, as the reservation form
+     * requests one on every re-render.
+     *
+     * @param  array{car_id: int, pickup_date: string, pickup_time?: string, dropoff_date: string, dropoff_time?: string, car_insurance_id?: int|null, discount_code?: string|null, accessories?: array<array{car_accessory_id: int, quantity: int}>}  $attributes
+     * @return array{day_count: int, rent: float, insurance: float, line_items: array<array{type: string, linkable_id: int, title: string, quantity: int, price: float}>, environmental_fee: float, day_before_pickup_fee: float, discount_percentage: float, discount: float, subtotal: float, total: float, deposit: float, km_included: int, extra_km_price: float}
+     */
+    public function quote(array $attributes): array
+    {
+        return Cache::remember('carman-quote:'.md5(serialize($attributes)), MINUTE_IN_SECONDS * 5, fn () => $this->request()
+            ->timeout(10)
+            ->post('reservations/quote', $attributes)
+            ->throw()
+            ->json('data'));
     }
 
     public function host(): ?string
