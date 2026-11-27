@@ -2,14 +2,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Otomaties Carman Client\n"
 "Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 17:28+0100\n"
+"PO-Revision-Date: 2026-11-27 17:30+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: nl_NL\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-16 15:20+0100\n"
-"PO-Revision-Date: 2026-11-16 15:34+0100\n"
-"Language: nl_NL\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.10\n"
 "X-Poedit-Basepath: ../..\n"
@@ -17,195 +17,248 @@ msgstr ""
 "X-Domain: otomaties-carman-client\n"
 "X-Poedit-WPHeader: otomaties-carman-client.php\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-KeywordsList: "
+"__;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 
-#. Plugin Name of the plugin
-#: otomaties-carman-client.php
+#. Plugin Name of the plugin/theme
+#: otomaties-carman-client.php:4
 msgid "Otomaties Carman Client"
 msgstr "Otomaties Carman Client"
 
-#. Description of the plugin
-#: otomaties-carman-client.php
+#. Description of the plugin/theme
+#: otomaties-carman-client.php:5
 msgid "Load vehicle data from the Carman API and provide it to the front-end."
-msgstr "Laad voertuiggegevens op via de Carman API en stuur deze door naar de front-end."
+msgstr ""
+"Laad voertuiggegevens op via de Carman API en stuur deze door naar de front-"
+"end."
 
-#. Author of the plugin
-#: otomaties-carman-client.php
+#. Author of the plugin/theme
+#: otomaties-carman-client.php:7
 msgid "Tom Broucke"
 msgstr "Tom Broucke"
 
-#. Author URI of the plugin
-#: otomaties-carman-client.php
+#. Author URI of the plugin/theme
+#: otomaties-carman-client.php:8
 msgid "https://tombroucke.be/"
 msgstr "https://tombroucke.be/"
 
-#. translators: %s: price per day
-#: resources/views/components/vehicle-card.blade.php:29
-#: resources/views/livewire/reservation-form.blade.php:61
+#: resources/views/components/vehicle-card.blade.php:28
+#: resources/views/livewire/reservation-form.blade.php:58
 #, python-format
 msgid "From %s/day"
 msgstr "Vanaf %s/dag"
+
+#: resources/views/livewire/booking-form.blade.php:61
+#, python-format
+msgid "%s type"
+msgstr "type %s"
 
 #: resources/views/livewire/booking-form.blade.php:67
 msgid "Choose a vehicle"
 msgstr "Kies een voertuig"
 
-#: resources/views/livewire/booking-form.blade.php:95
+#: resources/views/livewire/booking-form.blade.php:94
 msgid "Calculate price"
 msgstr "Prijs berekenen"
 
-#: resources/views/livewire/booking-form.blade.php:104
-#: resources/views/livewire/reservation-form.blade.php:237
-#: resources/views/livewire/reservation-form.blade.php:388
+#: resources/views/livewire/booking-form.blade.php:103
+#: resources/views/livewire/reservation-form.blade.php:393
+#: resources/views/livewire/reservation-form.blade.php:408
 msgid "Loading..."
 msgstr "Laden…"
 
-#. translators: %s: vehicle name
-#: resources/views/livewire/reservation-form.blade.php:11
-#, python-format
-msgid "Book this %s"
-msgstr "Reserveer deze %s"
+#: resources/views/livewire/reservation-form.blade.php:16
+msgid "Choose a vehicle and your rental period first."
+msgstr "Kies eerst een voertuig en de huurperiode."
 
-#: resources/views/livewire/reservation-form.blade.php:29
+#: resources/views/livewire/reservation-form.blade.php:18
+msgid "Check your rental period."
+msgstr "Controleer de huurperiode."
+
+#: resources/views/livewire/reservation-form.blade.php:27
 msgid "Other customers also rented these accessories."
 msgstr "Andere klanten huurden ook volgende accessoires."
 
-#: resources/views/livewire/reservation-form.blade.php:57
+#: resources/views/livewire/reservation-form.blade.php:55
 msgid "Free"
 msgstr "Gratis"
 
-#: resources/views/livewire/reservation-form.blade.php:88
+#: resources/views/livewire/reservation-form.blade.php:84
 msgid "Add"
 msgstr "Voeg toe"
 
-#: src/PostTypes/CarInsurance.php:15
-#: resources/views/livewire/reservation-form.blade.php:98
-#: resources/views/livewire/reservation-form.blade.php:286
+#: resources/views/livewire/reservation-form.blade.php:94
+#: resources/views/livewire/reservation-form.blade.php:260
 msgid "Insurance"
 msgstr "Verzekering"
 
-#: resources/views/livewire/reservation-form.blade.php:132
+#: resources/views/livewire/reservation-form.blade.php:126
 msgid "Contact details"
 msgstr "Contactgegevens"
 
-#: resources/views/livewire/reservation-form.blade.php:144
+#: resources/views/livewire/reservation-form.blade.php:138
 msgid "Professional use"
 msgstr "Professioneel gebruik"
 
-#: resources/views/livewire/reservation-form.blade.php:150
+#: resources/views/livewire/reservation-form.blade.php:144
 msgid "Company name"
 msgstr "Bedrijfsnaam"
 
-#: src/Livewire/ReservationForm.php:212
-#: resources/views/livewire/reservation-form.blade.php:151
+#: resources/views/livewire/reservation-form.blade.php:145
 msgid "VAT number"
 msgstr "BTW Nummer"
 
-#: resources/views/livewire/reservation-form.blade.php:152
+#: resources/views/livewire/reservation-form.blade.php:146
 msgid "First name"
 msgstr "Voornaam"
 
-#: resources/views/livewire/reservation-form.blade.php:153
+#: resources/views/livewire/reservation-form.blade.php:147
 msgid "Last name"
 msgstr "Familienaam"
 
-#: resources/views/livewire/reservation-form.blade.php:154
+#: resources/views/livewire/reservation-form.blade.php:148
 msgid "Phone number"
 msgstr "Telefoonnummer"
 
-#: resources/views/livewire/reservation-form.blade.php:155
+#: resources/views/livewire/reservation-form.blade.php:149
 msgid "Email address"
 msgstr "E-mailadres"
 
-#: resources/views/livewire/reservation-form.blade.php:156
+#: resources/views/livewire/reservation-form.blade.php:150
 msgid "Street and number"
 msgstr "Straat en nummer"
 
-#: resources/views/livewire/reservation-form.blade.php:157
+#: resources/views/livewire/reservation-form.blade.php:151
 msgid "City"
 msgstr "Gemeente"
 
-#: resources/views/livewire/reservation-form.blade.php:158
+#: resources/views/livewire/reservation-form.blade.php:152
 msgid "Postal code"
 msgstr "Postcode"
 
-#: resources/views/livewire/reservation-form.blade.php:189
+#: resources/views/livewire/reservation-form.blade.php:182
 msgid "Remarks"
 msgstr "Opmerkingen"
 
-#: resources/views/livewire/reservation-form.blade.php:213
+#: resources/views/livewire/reservation-form.blade.php:206
 msgid "I agree to the terms and conditions"
 msgstr "Ik ga akkoord met de voorwaarden"
 
-#: resources/views/livewire/reservation-form.blade.php:228
-msgid "Book now"
-msgstr "Boek nu"
-
-#. translators: %d: number of days
-#: resources/views/livewire/reservation-form.blade.php:269
+#: resources/views/livewire/reservation-form.blade.php:243
 #, python-format
 msgid "Estimated cost - %d day"
 msgid_plural "Estimated cost - %d days"
 msgstr[0] "Geschatte kost - %d dag"
 msgstr[1] "Geschatte kost - %d dagen"
 
-#: resources/views/livewire/reservation-form.blade.php:278
+#: resources/views/livewire/reservation-form.blade.php:245
+msgid "Estimated cost - half day"
+msgstr "Geschatte kosten – een halve dag"
+
+#: resources/views/livewire/reservation-form.blade.php:251
 msgid "Price"
 msgstr "Prijs"
 
-#: resources/views/livewire/reservation-form.blade.php:278
-#: resources/views/livewire/reservation-form.blade.php:316
+#: resources/views/livewire/reservation-form.blade.php:252
+#: resources/views/livewire/reservation-form.blade.php:290
 msgid "(incl. VAT)"
 msgstr "(incl. BTW)"
 
-#: resources/views/livewire/reservation-form.blade.php:316
+#: resources/views/livewire/reservation-form.blade.php:272
+msgid "Environmental fee"
+msgstr "Milieuheffing"
+
+#: resources/views/livewire/reservation-form.blade.php:282
+msgid "Discount %1$s (-%2$s%%)"
+msgstr "Korting %1$s (-%2$s%%)"
+
+#: resources/views/livewire/reservation-form.blade.php:289
 msgid "Total"
 msgstr "Totaal"
 
-#: resources/views/livewire/reservation-form.blade.php:324
+#: resources/views/livewire/reservation-form.blade.php:298
 msgid "Discount code"
 msgstr "Kortingscode"
 
-#: resources/views/livewire/reservation-form.blade.php:356
+#: resources/views/livewire/reservation-form.blade.php:321
+msgid "Apply"
+msgstr "Toepassen"
+
+#: resources/views/livewire/reservation-form.blade.php:326
+msgid "Discount code applied."
+msgstr "Kortingscode toegepast."
+
+#: resources/views/livewire/reservation-form.blade.php:333
 msgid "Free km"
 msgstr "Gratis km"
 
-#: resources/views/livewire/reservation-form.blade.php:360
+#: resources/views/livewire/reservation-form.blade.php:337
 msgid "Deposit"
 msgstr "Aanbetaling"
 
-#: resources/views/livewire/reservation-form.blade.php:364
+#: resources/views/livewire/reservation-form.blade.php:341
 msgid "Extra km price"
 msgstr "Extra km prijs"
 
-#: resources/views/livewire/reservation-form.blade.php:369
-#: resources/views/livewire/reservation-form.blade.php:372
+#: resources/views/livewire/reservation-form.blade.php:346
+#: resources/views/livewire/reservation-form.blade.php:350
 msgid "Estimated cost"
 msgstr "Geschatte kost"
 
-#: resources/views/livewire/reservation-form.blade.php:373
+#: resources/views/livewire/reservation-form.blade.php:348
+msgid "The price could not be calculated, please try again later."
+msgstr "De prijs kon niet worden berekend. Probeer het later nog eens."
+
+#: resources/views/livewire/reservation-form.blade.php:353
 msgid "Choose your pickup and return moment to see the estimated cost."
-msgstr "Kies het tijdstip van afhalen en terugbrengen om de geschatte kosten te bekijken."
+msgstr ""
+"Kies het tijdstip van afhalen en terugbrengen om de geschatte kosten te "
+"bekijken."
+
+#: resources/views/livewire/reservation-form.blade.php:355
+msgid ""
+"Choose a vehicle and your pickup and return moment to see the estimated cost."
+msgstr ""
+"Kies een voertuig en het tijdstip van ophalen en inleveren om de geschatte "
+"kosten te bekijken."
+
+#: resources/views/livewire/reservation-form.blade.php:364
+#: resources/views/partials/rental-period.blade.php:67
+msgid "Pickup"
+msgstr "Afhalen"
+
+#: resources/views/livewire/reservation-form.blade.php:364
+#: resources/views/partials/rental-period.blade.php:67
+msgid "Return"
+msgstr "Inleveren"
+
+#: resources/views/livewire/reservation-form.blade.php:371
+msgid "Accident insurance"
+msgstr "Ongevallenverzekering"
+
+#: resources/views/livewire/reservation-form.blade.php:384
+msgid "Reserve"
+msgstr "Reserveer"
 
 #: resources/views/livewire/vehicle-overview.blade.php:58
 msgid "Calculate / Book"
 msgstr "Bereken / Reserveer"
 
-#: resources/views/livewire/vehicle-overview.blade.php:69
+#: resources/views/livewire/vehicle-overview.blade.php:68
 msgid "No vehicles match your filters."
 msgstr "Er zijn geen voertuigen die aan uw zoekcriteria voldoen."
 
-#: resources/views/livewire/vehicle-overview.blade.php:75
+#: resources/views/livewire/vehicle-overview.blade.php:73
 msgid "Reset filters"
 msgstr "Reset filters"
 
-#: resources/views/partials/rental-period.blade.php:16
+#: resources/views/partials/rental-period.blade.php:17
 msgid "Pickup location"
 msgstr "Afhaallocatie"
 
-#: resources/views/partials/rental-period.blade.php:22
+#: resources/views/partials/rental-period.blade.php:23
 msgid "Choose your pickup location"
 msgstr "Kies hier uw afhaalpunt"
 
@@ -221,37 +274,46 @@ msgstr "Inleverlocatie"
 msgid "Choose your return location"
 msgstr "Kies je inleverlocatie"
 
-#: resources/views/partials/rental-period.blade.php:69
-msgid "Pickup"
-msgstr "Afhalen"
-
-#: resources/views/partials/rental-period.blade.php:69
-msgid "Return"
-msgstr "Inleveren"
-
-#: resources/views/partials/rental-period.blade.php:78
+#: resources/views/partials/rental-period.blade.php:75
 msgid "Pickup date"
 msgstr "Afhaaldatum"
 
-#: resources/views/partials/rental-period.blade.php:78
+#: resources/views/partials/rental-period.blade.php:75
 msgid "Return date"
 msgstr "Inleverdatum"
 
-#: resources/views/partials/rental-period.blade.php:97
+#: resources/views/partials/rental-period.blade.php:104
 msgid "Pickup time"
 msgstr "Afhaaluur"
 
-#: resources/views/partials/rental-period.blade.php:97
+#: resources/views/partials/rental-period.blade.php:104
 msgid "Return time"
 msgstr "Inlevertijd"
 
-#: resources/views/partials/rental-period.blade.php:130
+#: resources/views/partials/rental-period.blade.php:134
 msgid "Evening pickup possible (on weekdays & subject to availability)"
-msgstr "Mogelijkheid voor avondafhaling (op weekdagen & indien beschikbaarheid)"
+msgstr ""
+"Mogelijkheid voor avondafhaling (op weekdagen & indien beschikbaarheid)"
 
-#: resources/views/partials/rental-period.blade.php:136
+#: resources/views/partials/rental-period.blade.php:139
 msgid "Renting for a longer period? Shortlease"
 msgstr "Voor lange tijd huren? Shortlease"
+
+#: src/Abstracts/PostType.php:70
+msgid "ID"
+msgstr "ID"
+
+#: src/Abstracts/PostType.php:73
+msgid "Title"
+msgstr "Titel"
+
+#: src/Abstracts/PostType.php:75 src/OptionsPage.php:20
+msgid "Carman"
+msgstr "Carman"
+
+#: src/Abstracts/PostType.php:79
+msgid "Edit in Carman"
+msgstr "Bewerken in Carman"
 
 #: src/Livewire/Concerns/HasRentalPeriod.php:54
 msgid "pickup location"
@@ -289,51 +351,73 @@ msgstr "inlever minuten"
 msgid "The return date must be after the pickup date."
 msgstr "De inleverdatum moet na de afhaaldatum liggen."
 
-#: src/Livewire/ReservationForm.php:209
+#: src/Livewire/ReservationForm.php:162
+msgid "Too many attempts, please try again in a minute."
+msgstr ""
+"Er zijn te veel pogingen gedaan. Probeer het over een minuutje nog eens."
+
+#: src/Livewire/ReservationForm.php:172
+msgid "The discount code could not be checked, please try again later."
+msgstr ""
+"De kortingscode kon niet worden gecontroleerd. Probeer het later nog eens."
+
+#: src/Livewire/ReservationForm.php:178 src/Livewire/ReservationForm.php:243
+msgid "This discount code is not valid."
+msgstr "Deze kortingscode is ongeldig."
+
+#: src/Livewire/ReservationForm.php:232
+msgid "Choose a vehicle."
+msgstr "Kies een voertuig."
+
+#: src/Livewire/ReservationForm.php:263
+msgid "vehicle"
+msgstr "voertuig"
+
+#: src/Livewire/ReservationForm.php:265
 msgid "insurance"
 msgstr "verzekering"
 
-#: src/Livewire/ReservationForm.php:210
+#: src/Livewire/ReservationForm.php:266
 msgid "discount code"
 msgstr "kortingscode"
 
-#: src/Livewire/ReservationForm.php:211
+#: src/Livewire/ReservationForm.php:267
 msgid "company name"
 msgstr "bedrijfsnaam"
 
-#: src/Livewire/ReservationForm.php:213
+#: src/Livewire/ReservationForm.php:269
 msgid "first name"
 msgstr "voornaam"
 
-#: src/Livewire/ReservationForm.php:214
+#: src/Livewire/ReservationForm.php:270
 msgid "last name"
 msgstr "familienaam"
 
-#: src/Livewire/ReservationForm.php:215
+#: src/Livewire/ReservationForm.php:271
 msgid "phone number"
 msgstr "telefoonnummer"
 
-#: src/Livewire/ReservationForm.php:216
+#: src/Livewire/ReservationForm.php:272
 msgid "email address"
 msgstr "e-mailadres"
 
-#: src/Livewire/ReservationForm.php:217
+#: src/Livewire/ReservationForm.php:273
 msgid "street and number"
 msgstr "straat en nummer"
 
-#: src/Livewire/ReservationForm.php:218
+#: src/Livewire/ReservationForm.php:274
 msgid "postal code"
 msgstr "postcode"
 
-#: src/Livewire/ReservationForm.php:219
+#: src/Livewire/ReservationForm.php:275
 msgid "city"
 msgstr "gemeente"
 
-#: src/Livewire/ReservationForm.php:220
+#: src/Livewire/ReservationForm.php:276
 msgid "remarks"
 msgstr "opmerkingen"
 
-#: src/Livewire/ReservationForm.php:221
+#: src/Livewire/ReservationForm.php:277
 msgid "terms and conditions"
 msgstr "algemene voorwaarden"
 
@@ -349,24 +433,65 @@ msgstr "Huur vandaag je %s"
 msgid "Pickup in %1$s on %2$s, return in %3$s on %4$s"
 msgstr "Afhalen in %1$s op %2$s, inleveren in %3$s op %4$s"
 
-#: src/OptionsPage.php:88
-msgid "Options"
-msgstr "Opties"
-
-#: src/OptionsPage.php:19
-#: src/OptionsPage.php:32
-#: src/OptionsPage.php:40
+#: src/OptionsPage.php:19 src/OptionsPage.php:32 src/OptionsPage.php:40
 msgid "Carman settings"
 msgstr "Carman-instellingen"
 
-#: src/Abstracts/PostType.php:70
-#: src/OptionsPage.php:20
-msgid "Carman"
-msgstr "Carman"
+#: src/OptionsPage.php:33
+msgid "Settings"
+msgstr "Instellingen"
 
 #: src/OptionsPage.php:44
 msgid "Booking page"
 msgstr "Reservatiepagina"
+
+#: src/OptionsPage.php:53
+msgid "Webhook URL"
+msgstr "Webhook-URL"
+
+#: src/OptionsPage.php:59
+msgid ""
+"Add this URL as a webhook in Carman, under the company profile, to update "
+"this website as soon as something changes in Carman."
+msgstr ""
+"Voeg deze URL als webhook toe in Carman, onder het bedrijfsprofiel, om deze "
+"website bij te werken zodra er iets verandert in Carman."
+
+#: src/OptionsPage.php:64
+msgid "Webhook signing secret"
+msgstr "Ondertekeningsgeheim van de webhook"
+
+#: src/OptionsPage.php:67
+msgid "The signing secret of the webhook in Carman."
+msgstr "Het ondertekeningsgeheim van de webhook in Carman."
+
+#: src/OptionsPage.php:71
+msgid "Filters"
+msgstr "Filters"
+
+#: src/OptionsPage.php:74
+msgid ""
+"Filters in the vehicle overview. Vehicles match a filter when they have at "
+"least one of the selected options."
+msgstr ""
+"Filters in het voertuigoverzicht. Een voertuig voldoet aan een filter als "
+"het minstens één van de geselecteerde opties heeft."
+
+#: src/OptionsPage.php:76
+msgid "Add filter"
+msgstr "Filter toevoegen"
+
+#: src/OptionsPage.php:80
+msgid "Label"
+msgstr "Label"
+
+#: src/OptionsPage.php:84
+msgid "e.g. Fuel"
+msgstr "bv. Brandstof"
+
+#: src/OptionsPage.php:88
+msgid "Options"
+msgstr "Opties"
 
 #: src/PostTypes/Car.php:15
 msgid "Vehicle"
@@ -444,114 +569,15 @@ msgstr "Verzendkost"
 msgid "Shipping costs"
 msgstr "Verzendkosten"
 
-#: resources/views/partials/rental-period.blade.php:104
+#, python-format
+#~ msgid "Book this %s"
+#~ msgstr "Reserveer deze %s"
+
+#~ msgid "Book now"
+#~ msgstr "Boek nu"
+
 #~ msgid "Hour"
 #~ msgstr "Uur"
 
-#: resources/views/partials/rental-period.blade.php:115
 #~ msgid "Minutes"
 #~ msgstr "Minuten"
-
-#: src/Abstracts/PostType.php:74
-msgid "Edit in Carman"
-msgstr "Bewerken in Carman"
-
-#: src/Livewire/ReservationForm.php:125
-msgid "Too many attempts, please try again in a minute."
-msgstr ""
-
-#: src/Livewire/ReservationForm.php:135
-msgid "The discount code could not be checked, please try again later."
-msgstr ""
-
-#: src/Livewire/ReservationForm.php:141
-#: src/Livewire/ReservationForm.php:188
-msgid "This discount code is not valid."
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:71
-msgid "Remove %s"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:78
-msgid "Add %s"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:194
-msgid "Remarks (optional)"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:272
-msgid "Estimated cost - half day"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:299
-msgid "Environmental fee"
-msgstr ""
-
-#. translators: 1: discount code, 2: percentage
-#: resources/views/livewire/reservation-form.blade.php:309
-msgid "Discount %1$s (-%2$s%%)"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:334
-msgid "Enter discount code"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:344
-msgid "Apply"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:349
-msgid "Discount code applied."
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:370
-msgid "The price could not be calculated, please try again later."
-msgstr ""
-
-#: src/OptionsPage.php:33
-msgid "Settings"
-msgstr "Instellingen"
-
-#: src/OptionsPage.php:53
-msgid "Webhook URL"
-msgstr "Webhook-URL"
-
-#: src/OptionsPage.php:59
-msgid "Add this URL as a webhook in Carman, under the company profile, to update this website as soon as something changes in Carman."
-msgstr "Voeg deze URL als webhook toe in Carman, onder het bedrijfsprofiel, om deze website bij te werken zodra er iets verandert in Carman."
-
-#: src/OptionsPage.php:64
-msgid "Webhook signing secret"
-msgstr "Ondertekeningsgeheim van de webhook"
-
-#: src/OptionsPage.php:67
-msgid "The signing secret of the webhook in Carman."
-msgstr "Het ondertekeningsgeheim van de webhook in Carman."
-
-#. translators: %s: singular category name, e.g. "bestelwagen"
-#: src/Livewire/BookingForm.php:98
-#: resources/views/livewire/booking-form.blade.php:61
-msgid "%s type"
-msgstr "type %s"
-
-#: src/OptionsPage.php:71
-msgid "Filters"
-msgstr "Filters"
-
-#: src/OptionsPage.php:74
-msgid "Filters in the vehicle overview. Vehicles match a filter when they have at least one of the selected options."
-msgstr "Filters in het voertuigoverzicht. Een voertuig voldoet aan een filter als het minstens één van de geselecteerde opties heeft."
-
-#: src/OptionsPage.php:76
-msgid "Add filter"
-msgstr "Filter toevoegen"
-
-#: src/OptionsPage.php:80
-msgid "Label"
-msgstr "Label"
-
-#: src/OptionsPage.php:84
-msgid "e.g. Fuel"
-msgstr "bv. Brandstof"
