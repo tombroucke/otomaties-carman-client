@@ -36,13 +36,15 @@ class Rental
         return $this->categories ??= $this->posts(CarCategory::POST_TYPE)
             ->map(function (WP_Post $post) {
                 $category = $this->carmanData($post);
+                $singularName = ($category['singular_name'] ?? null) ?: $post->post_title;
 
                 return [
                     'id' => $category['id'],
                     'slug' => $post->post_name,
                     'name' => $post->post_title,
-                    'singular' => mb_strtolower($post->post_title),
-                    'icon_url' => $category['icon_black_url'] ?? null,
+                    'singular_name' => $singularName,
+                    'singular' => mb_strtolower($singularName),
+                    ...$this->icon($post),
                     'min_price' => (float) ($category['min_price'] ?? 0),
                 ];
             })
@@ -86,9 +88,25 @@ class Rental
                 return [$post->post_name => [
                     'id' => $option['id'],
                     'name' => $post->post_title,
-                    'icon_url' => $option['icon_url'] ?? null,
+                    ...$this->icon($post),
                 ]];
             });
+    }
+
+    /**
+     * Filters from the Carman settings, keyed by the slug of their label, with the slugs of their published options
+     */
+    public function filters(): Collection
+    {
+        return collect(get_field('filters', 'option') ?: [])
+            ->mapWithKeys(fn (array $filter) => [sanitize_title($filter['label']) => [
+                'label' => $filter['label'],
+                'options' => collect($filter['options'] ?: [])
+                    ->map(fn (int $postId) => get_post_field('post_name', $postId))
+                    ->intersect($this->options()->keys())
+                    ->values()
+                    ->all(),
+            ]]);
     }
 
     /**
@@ -211,6 +229,21 @@ class Rental
             'posts_per_page' => -1,
             'orderby' => ['menu_order' => 'ASC', 'title' => 'ASC'],
         ]));
+    }
+
+    /**
+     * Url of the icon imported in the media library, with the inline markup of svg icons
+     *
+     * @return array{icon_url: string|null, icon_svg: string|null}
+     */
+    private function icon(WP_Post $post): array
+    {
+        $attachmentId = (int) (((array) get_post_meta($post->ID, 'carman_icon', true))[0] ?? 0);
+
+        return [
+            'icon_url' => $attachmentId ? (wp_get_attachment_url($attachmentId) ?: null) : null,
+            'icon_svg' => $attachmentId ? Svg::inline($attachmentId) : null,
+        ];
     }
 
     private function carmanData(WP_Post $post): array

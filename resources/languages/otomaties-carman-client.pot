@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-18T15:33:16+00:00\n"
+"POT-Creation-Date: 2026-11-20T11:39:47+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: otomaties-carman-client\n"
@@ -35,7 +35,7 @@ msgid "https://tombroucke.be/"
 msgstr ""
 
 #: src/Abstracts/PostType.php:70
-#: src/OptionsPage.php:18
+#: src/OptionsPage.php:20
 msgid "Carman"
 msgstr ""
 
@@ -43,8 +43,10 @@ msgstr ""
 msgid "Edit in Carman"
 msgstr ""
 
-#: src/Livewire/BookingForm.php:97
-msgid "vehicle type"
+#. translators: %s: singular category name, e.g. "bestelwagen"
+#: src/Livewire/BookingForm.php:98
+#: resources/views/livewire/booking-form.blade.php:61
+msgid "%s type"
 msgstr ""
 
 #: src/Livewire/Concerns/HasRentalPeriod.php:54
@@ -150,31 +152,67 @@ msgid "terms and conditions"
 msgstr ""
 
 #. translators: %s: singular category name, e.g. "bestelwagen"
-#: src/Livewire/VehicleOverview.php:63
+#: src/Livewire/VehicleOverview.php:82
 msgid "Rent your %s today"
 msgstr ""
 
 #. translators: 1: pickup location, 2: pickup date, 3: return location, 4: return date
-#: src/Livewire/VehicleOverview.php:89
+#: src/Livewire/VehicleOverview.php:108
 msgid "Pickup in %1$s on %2$s, return in %3$s on %4$s"
 msgstr ""
 
-#: src/Livewire/VehicleOverview.php:116
-msgid "Options"
-msgstr ""
-
-#: src/OptionsPage.php:17
-#: src/OptionsPage.php:30
-#: src/OptionsPage.php:38
+#: src/OptionsPage.php:19
+#: src/OptionsPage.php:32
+#: src/OptionsPage.php:40
 msgid "Carman settings"
 msgstr ""
 
-#: src/OptionsPage.php:31
+#: src/OptionsPage.php:33
 msgid "Settings"
 msgstr ""
 
-#: src/OptionsPage.php:42
+#: src/OptionsPage.php:44
 msgid "Booking page"
+msgstr ""
+
+#: src/OptionsPage.php:53
+msgid "Webhook URL"
+msgstr ""
+
+#: src/OptionsPage.php:59
+msgid "Add this URL as a webhook in Carman, under the company profile, to update this website as soon as something changes in Carman."
+msgstr ""
+
+#: src/OptionsPage.php:64
+msgid "Webhook signing secret"
+msgstr ""
+
+#: src/OptionsPage.php:67
+msgid "The signing secret of the webhook in Carman."
+msgstr ""
+
+#: src/OptionsPage.php:71
+msgid "Filters"
+msgstr ""
+
+#: src/OptionsPage.php:74
+msgid "Filters in the vehicle overview. Vehicles match a filter when they have at least one of the selected options."
+msgstr ""
+
+#: src/OptionsPage.php:76
+msgid "Add filter"
+msgstr ""
+
+#: src/OptionsPage.php:80
+msgid "Label"
+msgstr ""
+
+#: src/OptionsPage.php:84
+msgid "e.g. Fuel"
+msgstr ""
+
+#: src/OptionsPage.php:88
+msgid "Options"
 msgstr ""
 
 #: src/PostTypes/Car.php:15
@@ -265,19 +303,15 @@ msgstr ""
 msgid "From %s/day"
 msgstr ""
 
-#: resources/views/livewire/booking-form.blade.php:60
-msgid "Vehicle type"
-msgstr ""
-
-#: resources/views/livewire/booking-form.blade.php:66
+#: resources/views/livewire/booking-form.blade.php:67
 msgid "Choose a vehicle"
 msgstr ""
 
-#: resources/views/livewire/booking-form.blade.php:94
+#: resources/views/livewire/booking-form.blade.php:95
 msgid "Calculate price"
 msgstr ""
 
-#: resources/views/livewire/booking-form.blade.php:103
+#: resources/views/livewire/booking-form.blade.php:104
 #: resources/views/livewire/reservation-form.blade.php:237
 #: resources/views/livewire/reservation-form.blade.php:388
 msgid "Loading..."

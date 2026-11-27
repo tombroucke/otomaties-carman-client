@@ -1,31 +1,31 @@
+@use('Otomaties\CarmanClient\Booking\BookingCookie')
 @use('Otomaties\CarmanClient\Pricing\PriceTable')
 
-<div class="reservation-form">
+<div class="carman-reservation-form">
   <form
     wire:submit="submit"
     novalidate
   >
-    <section class="border border-primary rounded-5 p-4 p-lg-5 mb-5">
-      <h2 class="text-primary mb-4">
-        {{-- translators: %s: vehicle name --}}
-        {{ sprintf(__('Book this %s', 'otomaties-carman-client'), $this->car['name']) }}
-      </h2>
-
-      <div class="row g-3">
-        @include('carman-client::partials.rental-period', [
-            'idPrefix' => 'reservation',
-            'columnClass' => 'col-lg-4',
-            'shortleaseUrl' => $shortleaseUrl,
-            'live' => true,
-        ])
+    {{-- The rental period is entered in the rental period or booking form, which show their own errors --}}
+    @if ($errors->hasAny(BookingCookie::FIELDS))
+      <div
+        class="alert alert-danger"
+        role="alert"
+      >
+        @if ($errors->has('vehicle'))
+          {{ __('Choose a vehicle and your rental period first.', 'otomaties-carman-client') }}
+        @else
+          {{ __('Check your rental period.', 'otomaties-carman-client') }}
+        @endif
       </div>
-    </section>
+    @endif
 
     <div class="row g-5">
       <div class="col-lg-7">
         @if ($this->availableAccessories->isNotEmpty())
           <section class="mb-5">
-            <h2 class="h4 mb-4">{{ __('Other customers also rented these accessories.', 'otomaties-carman-client') }}</h2>
+            <h2 class="h4 mb-4">{{ __('Other customers also rented these accessories.', 'otomaties-carman-client') }}
+            </h2>
 
             <div class="row row-cols-2 row-cols-md-4 g-4">
               @foreach ($this->availableAccessories as $accessory)
@@ -43,7 +43,7 @@
                         loading="lazy"
                       >
                     @else
-                      <div class="d-flex align-items-center justify-content-center text-body-tertiary">
+                      <div class="d-flex align-items-center justify-content-center text-light">
                         @svg('fas-box', ['height' => '2em'])
                       </div>
                     @endif
@@ -140,18 +140,18 @@
 
           <div class="row g-3">
             @php(
-                $fields = array_filter([
-                    'companyName' => $isBusiness ? ['label' => __('Company name', 'otomaties-carman-client'), 'class' => 'col-md-6', 'autocomplete' => 'organization'] : null,
-                    'vatNumber' => $isBusiness ? ['label' => __('VAT number', 'otomaties-carman-client'), 'class' => 'col-md-6', 'autocomplete' => 'off'] : null,
-                    'firstName' => ['label' => __('First name', 'otomaties-carman-client'), 'class' => 'col-md-6', 'autocomplete' => 'given-name'],
-                    'lastName' => ['label' => __('Last name', 'otomaties-carman-client'), 'class' => 'col-md-6', 'autocomplete' => 'family-name'],
-                    'phone' => ['label' => __('Phone number', 'otomaties-carman-client'), 'class' => 'col-md-6', 'autocomplete' => 'tel', 'type' => 'tel'],
-                    'email' => ['label' => __('Email address', 'otomaties-carman-client'), 'class' => 'col-md-6', 'autocomplete' => 'email', 'type' => 'email'],
-                    'street' => ['label' => __('Street and number', 'otomaties-carman-client'), 'class' => 'col-md-6', 'autocomplete' => 'street-address'],
-                    'city' => ['label' => __('City', 'otomaties-carman-client'), 'class' => 'col-md-4', 'autocomplete' => 'address-level2'],
-                    'postalCode' => ['label' => __('Postal code', 'otomaties-carman-client'), 'class' => 'col-md-2', 'autocomplete' => 'postal-code'],
-                ])
-            )
+    $fields = array_filter([
+        'companyName' => $isBusiness ? ['label' => __('Company name', 'otomaties-carman-client'), 'class' => 'col-md-6', 'autocomplete' => 'organization'] : null,
+        'vatNumber' => $isBusiness ? ['label' => __('VAT number', 'otomaties-carman-client'), 'class' => 'col-md-6', 'autocomplete' => 'off'] : null,
+        'firstName' => ['label' => __('First name', 'otomaties-carman-client'), 'class' => 'col-md-6', 'autocomplete' => 'given-name'],
+        'lastName' => ['label' => __('Last name', 'otomaties-carman-client'), 'class' => 'col-md-6', 'autocomplete' => 'family-name'],
+        'phone' => ['label' => __('Phone number', 'otomaties-carman-client'), 'class' => 'col-md-6', 'autocomplete' => 'tel', 'type' => 'tel'],
+        'email' => ['label' => __('Email address', 'otomaties-carman-client'), 'class' => 'col-md-6', 'autocomplete' => 'email', 'type' => 'email'],
+        'street' => ['label' => __('Street and number', 'otomaties-carman-client'), 'class' => 'col-md-6', 'autocomplete' => 'street-address'],
+        'city' => ['label' => __('City', 'otomaties-carman-client'), 'class' => 'col-md-4', 'autocomplete' => 'address-level2'],
+        'postalCode' => ['label' => __('Postal code', 'otomaties-carman-client'), 'class' => 'col-md-2', 'autocomplete' => 'postal-code']
+    ])
+)
             @foreach ($fields as $name => $field)
               <div
                 class="{{ $field['class'] }}"
@@ -201,7 +201,7 @@
                   wire:model="acceptTerms"
                 >
                 <label
-                  class="form-check-label small"
+                  class="form-check-label"
                   for="reservation-accept-terms"
                 >{{ __('I agree to the terms and conditions', 'otomaties-carman-client') }}</label>
                 @error('acceptTerms')
@@ -210,41 +210,22 @@
               </div>
             </div>
 
-            <div class="col-12">
-              <button
-                class="btn btn-primary"
-                type="submit"
-              >
-                <span
-                  wire:loading.remove
-                  wire:target="submit"
-                >{{ __('Book now', 'otomaties-carman-client') }}</span>
-                <span
-                  wire:loading
-                  wire:target="submit"
-                >
-                  <span
-                    class="spinner-border spinner-border-sm"
-                    aria-hidden="true"
-                  ></span>
-                  <span class="visually-hidden">{{ __('Loading...', 'otomaties-carman-client') }}</span>
-                </span>
-              </button>
-            </div>
           </div>
         </section>
       </div>
 
       <div class="col-lg-5">
-        @php($estimateTargets = 'pickupDate, pickupHour, pickupMinute, returnDate, returnHour, returnMinute, insurance, addAccessory, removeAccessory, applyDiscountCode')
+        {{-- __dispatch: the rental period or vehicle changed in another component --}}
+        @php($estimateTargets = '__dispatch, insurance, addAccessory, removeAccessory, applyDiscountCode')
         <aside
-          class="card bg-light border-0 rounded-5 overflow-hidden sticky-lg-top"
-          style="top: 1rem"
+          class="card sticky-lg-top overflow-hidden"
+          {{-- Below the fixed header --}}
+          style="top: calc(var(--header-height, 0px) + 1rem)"
           aria-live="polite"
           wire:loading.attr="aria-busy"
           wire:target="{{ $estimateTargets }}"
         >
-          @if ($this->car['image'])
+          @if ($this->car['image'] ?? null)
             <img
               class="card-img-top object-fit-cover"
               src="{{ $this->car['image'] }}"
@@ -256,7 +237,7 @@
           <div class="card-body p-4">
             @php($estimate = $this->estimate)
             @if ($estimate)
-              <h2 class="h4 text-primary mb-3">
+              <h2 class="h4 text-primary mb-1">
                 @if ($estimate->days())
                   {{-- translators: %d: number of days --}}
                   {{ sprintf(_n('Estimated cost - %d day', 'Estimated cost - %d days', $estimate->days(), 'otomaties-carman-client'), $estimate->days()) }}
@@ -264,9 +245,11 @@
                   {{ __('Estimated cost - half day', 'otomaties-carman-client') }}
                 @endif
               </h2>
+              <p class="h5 mb-3">{{ $this->car['name'] }}</p>
 
               <div class="d-flex justify-content-between">
-                <span>{{ __('Price', 'otomaties-carman-client') }} <small>{{ __('(incl. VAT)', 'otomaties-carman-client') }}</small></span>
+                <span>{{ __('Price', 'otomaties-carman-client') }}
+                  <small>{{ __('(incl. VAT)', 'otomaties-carman-client') }}</small></span>
                 <span>{{ PriceTable::format($estimate->rentalPrice()) }}</span>
               </div>
 
@@ -303,7 +286,8 @@
 
               <hr class="border-primary">
               <div class="d-flex justify-content-between fw-bold fs-5">
-                <span>{{ __('Total', 'otomaties-carman-client') }} <small class="fw-normal fs-6">{{ __('(incl. VAT)', 'otomaties-carman-client') }}</small></span>
+                <span>{{ __('Total', 'otomaties-carman-client') }} <small
+                    class="fw-normal fs-6">{{ __('(incl. VAT)', 'otomaties-carman-client') }}</small></span>
                 <span>{{ PriceTable::format($estimate->total()) }}</span>
               </div>
 
@@ -312,14 +296,17 @@
                   class="visually-hidden"
                   for="reservation-discount-code"
                 >{{ __('Discount code', 'otomaties-carman-client') }}</label>
-                <div @class(['input-group', 'has-validation' => $errors->has('discountCode')])>
+                <div @class([
+                    'input-group',
+                    'has-validation' => $errors->has('discountCode'),
+                ])>
                   <input
+                    id="reservation-discount-code"
                     @class([
                         'form-control border-primary',
                         'is-invalid' => $errors->has('discountCode'),
                         'is-valid' => $this->discount,
                     ])
-                    id="reservation-discount-code"
                     type="text"
                     placeholder="{{ __('Enter discount code', 'otomaties-carman-client') }}"
                     wire:model="discountCode"
@@ -344,28 +331,71 @@
               <dl class="row small mb-0">
                 @if ($estimate->kmIncluded())
                   <dt class="col-8 fw-normal">{{ __('Free km', 'otomaties-carman-client') }}</dt>
-                  <dd class="col-4 text-end mb-0">{{ number_format_i18n($estimate->kmIncluded()) }} km</dd>
+                  <dd class="col-4 mb-0 text-end">{{ number_format_i18n($estimate->kmIncluded()) }} km</dd>
                 @endif
                 @if ($estimate->deposit())
                   <dt class="col-8 fw-normal">{{ __('Deposit', 'otomaties-carman-client') }}</dt>
-                  <dd class="col-4 text-end mb-0">{{ PriceTable::format($estimate->deposit()) }}</dd>
+                  <dd class="col-4 mb-0 text-end">{{ PriceTable::format($estimate->deposit()) }}</dd>
                 @endif
                 @if ($estimate->extraKmPrice())
                   <dt class="col-8 fw-normal">{{ __('Extra km price', 'otomaties-carman-client') }}</dt>
-                  <dd class="col-4 text-end mb-0">{{ PriceTable::format($estimate->extraKmPrice()) }}</dd>
+                  <dd class="col-4 mb-0 text-end">{{ PriceTable::format($estimate->extraKmPrice()) }}</dd>
                 @endif
               </dl>
             @elseif ($this->quoteFailed)
               <h2 class="h4 text-primary mb-3">{{ __('Estimated cost', 'otomaties-carman-client') }}</h2>
-              <p class="mb-0">{{ __('The price could not be calculated, please try again later.', 'otomaties-carman-client') }}</p>
+              <p class="mb-0">
+                {{ __('The price could not be calculated, please try again later.', 'otomaties-carman-client') }}</p>
             @else
               <h2 class="h4 text-primary mb-3">{{ __('Estimated cost', 'otomaties-carman-client') }}</h2>
-              <p class="mb-0">{{ __('Choose your pickup and return moment to see the estimated cost.', 'otomaties-carman-client') }}</p>
+              <p class="mb-0">
+                @if ($this->car)
+                  {{ __('Choose your pickup and return moment to see the estimated cost.', 'otomaties-carman-client') }}
+                @else
+                  {{ __('Choose a vehicle and your pickup and return moment to see the estimated cost.', 'otomaties-carman-client') }}
+                @endif
+              </p>
             @endif
           </div>
 
+          @php($summary = $this->summary)
+          @if (array_filter([...$summary['pickup'], ...$summary['return'], $summary['insurance']]))
+            <dl class="carman-reservation-form__summary card-body small bg-body-secondary mb-0 p-4">
+              @foreach (['pickup' => __('Pickup', 'otomaties-carman-client'), 'return' => __('Return', 'otomaties-carman-client')] as $moment => $label)
+                @if (array_filter($summary[$moment]))
+                  <dt class="text-primary">{{ $label }}:</dt>
+                  <dd>{{ implode(' : ', array_filter($summary[$moment])) }}</dd>
+                @endif
+              @endforeach
+              @if ($summary['insurance'])
+                <dt class="text-primary">{{ __('Accident insurance', 'otomaties-carman-client') }}:</dt>
+                <dd class="mb-0">{{ $summary['insurance'] }}</dd>
+              @endif
+            </dl>
+          @endif
+
+          <button
+            class="carman-reservation-form__submit btn btn-primary w-100 rounded-0 text-uppercase py-3"
+            type="submit"
+          >
+            <span
+              wire:loading.remove
+              wire:target="submit"
+            >{{ __('Reserve', 'otomaties-carman-client') }}</span>
+            <span
+              wire:loading
+              wire:target="submit"
+            >
+              <span
+                class="spinner-border spinner-border-sm"
+                aria-hidden="true"
+              ></span>
+              <span class="visually-hidden">{{ __('Loading...', 'otomaties-carman-client') }}</span>
+            </span>
+          </button>
+
           <div
-            class="position-absolute top-0 start-0 w-100 h-100 align-items-center justify-content-center bg-light bg-opacity-75"
+            class="position-absolute w-100 h-100 align-items-center justify-content-center bg-light start-0 top-0 bg-opacity-75"
             {{-- Above focused input group buttons (z-index: 5) --}}
             style="z-index: 6"
             wire:loading.flex

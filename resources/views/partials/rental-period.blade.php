@@ -7,7 +7,8 @@
   @param bool $live Update the component on every change, defaults to false
 --}}
 
-@php($wireModel = ($live ?? false) ? 'wire:model.live' : 'wire:model')
+@php($wireModel = $live ?? false ? 'wire:model.live' : 'wire:model')
+@php(Otomaties\CarmanClient\Assets::enqueueDatepicker())
 
 <div class="{{ $columnClass }}">
   <label
@@ -28,7 +29,7 @@
     <div class="invalid-feedback">{{ $message }}</div>
   @enderror
 
-  <div class="form-check small mt-1">
+  <div class="form-check">
     <input
       class="form-check-input"
       id="{{ $idPrefix }}-different-return-location"
@@ -73,13 +74,24 @@
         >
           {{ $moment === 'pickup' ? __('Pickup date', 'otomaties-carman-client') : __('Return date', 'otomaties-carman-client') }}
         </label>
-        <input
-          class="form-control @error($moment . 'Date') is-invalid @enderror"
-          id="{{ $idPrefix }}-{{ $moment }}-date"
-          type="date"
-          min="{{ wp_date('Y-m-d') }}"
-          {{ $wireModel }}="{{ $moment }}Date"
+        <div
+          @class(['carman-datepicker', 'is-invalid' => $errors->has($moment . 'Date')])
+          x-data="carmanDatepicker(@js([
+              'model' => $moment . 'Date',
+              'minDateFrom' => $moment === 'return' ? 'pickupDate' : null,
+              'locale' => Otomaties\CarmanClient\Assets::datepickerLocale(),
+          ]))"
         >
+          <div wire:ignore>
+            <input
+              class="form-control"
+              id="{{ $idPrefix }}-{{ $moment }}-date"
+              type="text"
+              x-ref="input"
+              {{ $wireModel }}="{{ $moment }}Date"
+            >
+          </div>
+        </div>
         @error($moment . 'Date')
           <div class="invalid-feedback">{{ $message }}</div>
         @enderror

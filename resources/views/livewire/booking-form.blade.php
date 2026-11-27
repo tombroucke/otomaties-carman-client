@@ -1,4 +1,4 @@
-<div class="booking-form">
+<div class="carman-booking-form">
   <ul
     class="nav nav-tabs"
     role="tablist"
@@ -18,7 +18,9 @@
           aria-selected="{{ $tab['slug'] === $this->category ? 'true' : 'false' }}"
           wire:click="selectCategory('{{ $tab['slug'] }}')"
         >
-          @if ($tab['icon_url'])
+          @if ($tab['icon_svg'])
+            {!! $tab['icon_svg'] !!}
+          @elseif ($tab['icon_url'])
             <img
               src="{{ $tab['icon_url'] }}"
               alt=""
@@ -32,11 +34,12 @@
     @endforeach
   </ul>
 
-  <div class="tab-content bg-white">
+  <div class="tab-content">
     @foreach ($this->categories as $tab)
       <div
         id="booking-{{ $tab['slug'] }}"
         @class([
+            'carman-booking-form__car-category',
             'tab-pane',
             'fade',
             'show active' => $tab['slug'] === $this->category,
@@ -50,12 +53,12 @@
             wire:submit="submit"
             novalidate
           >
-            <div class="row">
-              <div class="col-lg-3">
+            <div class="d-flex carman-booking-form__car-category__filters">
+              <div>
                 <label
                   class="form-label"
                   for="booking-vehicle"
-                >{{ __('Vehicle type', 'otomaties-carman-client') }}</label>
+                >{{ ucfirst(sprintf(__('%s type', 'otomaties-carman-client'), $tab['singular'])) }}</label>
                 <select
                   class="form-select @error('vehicle') is-invalid @enderror"
                   id="booking-vehicle"
@@ -82,7 +85,7 @@
             </div>
 
             <button
-              class="btn btn-primary w-100 mt-3"
+              class="btn btn-primary carman-booking-form__car-category__submit"
               type="submit"
             >
               <span

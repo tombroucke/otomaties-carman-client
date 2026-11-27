@@ -28,6 +28,27 @@ class Client
     }
 
     /**
+     * The configured company, e.g. to check which modules are enabled
+     *
+     * @return array{id: int, name: string, slug: string, orders_enabled: bool}
+     */
+    public function company(): array
+    {
+        $company = collect($this->request(company: false)
+            ->retry(2, 500)
+            ->get('companies')
+            ->throw()
+            ->json('data', []))
+            ->firstWhere('slug', $this->company);
+
+        if (! $company) {
+            throw new RuntimeException("Carman company \"{$this->company}\" not found.");
+        }
+
+        return $company;
+    }
+
+    /**
      * Check a discount code entered by a customer
      *
      * @return array{code: string, discount_percentage: float}|null Null when the code can not be used
@@ -54,11 +75,22 @@ class Client
      */
     public function quote(array $attributes): array
     {
-        return Cache::remember('carman-quote:'.md5(serialize($attributes)), MINUTE_IN_SECONDS * 5, fn () => $this->request()
+        $key = 'carman-quote:'.Cache::get('carman-quote-version', 0).':'.md5(serialize($attributes));
+
+        return Cache::remember($key, MINUTE_IN_SECONDS * 5, fn () => $this->request()
             ->timeout(10)
             ->post('reservations/quote', $attributes)
             ->throw()
             ->json('data'));
+    }
+
+    /**
+     * Quote keys are hashed and the file store can't list them, so the version in the key is bumped instead.
+     * Old quotes are never read again and expire on their own.
+     */
+    public function flushQuotes(): void
+    {
+        Cache::forever('carman-quote-version', (int) Cache::get('carman-quote-version', 0) + 1);
     }
 
     public function host(): ?string
@@ -66,13 +98,22 @@ class Client
         return parse_url((string) $this->apiUrl, PHP_URL_HOST) ?: null;
     }
 
-    private function request(): PendingRequest
+    /**
+     * Requests are scoped to the configured company, unless $company is false
+     */
+    private function request(bool $company = true): PendingRequest
     {
         if (! $this->apiUrl || ! $this->apiToken || ! $this->company) {
             throw new RuntimeException('Carman API is not configured. Set CARMAN_API_URL, CARMAN_API_TOKEN and CARMAN_COMPANY in your .env file.');
         }
 
-        return Http::baseUrl(rtrim($this->apiUrl, '/').'/companies/'.rawurlencode($this->company).'/')
+        $baseUrl = rtrim($this->apiUrl, '/').'/';
+
+        if ($company) {
+            $baseUrl .= 'companies/'.rawurlencode($this->company).'/';
+        }
+
+        return Http::baseUrl($baseUrl)
             ->withToken($this->apiToken)
             ->acceptJson()
             ->timeout(30);

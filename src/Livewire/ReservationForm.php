@@ -4,12 +4,15 @@ namespace Otomaties\CarmanClient\Livewire;
 
 use Closure;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use InvalidArgumentException;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Locked;
+use Livewire\Attributes\On;
 use Livewire\Component;
 use Otomaties\CarmanClient\Api\Client;
 use Otomaties\CarmanClient\Booking\BookingCookie;
@@ -19,12 +22,23 @@ use Otomaties\CarmanClient\Pricing\Estimate;
 use Otomaties\CarmanClient\Pricing\PriceTable;
 use Throwable;
 
+/**
+ * Accessories, insurance, customer details and the estimated cost of a reservation. The rental period is entered
+ * in a rental period or booking form on the same page, which dispatch every change. The booking form also
+ * dispatches the chosen vehicle, unless the vehicle is fixed.
+ */
 class ReservationForm extends Component
 {
     use HasRentalPeriod;
 
     #[Locked]
     public string $vehicle = '';
+
+    /**
+     * Whether the vehicle was passed when mounting, instead of being chosen in the booking form
+     */
+    #[Locked]
+    public bool $fixedVehicle = false;
 
     /**
      * Quantity per accessory, keyed by Carman ID
@@ -75,28 +89,51 @@ class ReservationForm extends Component
 
     public bool $acceptTerms = false;
 
-    public string $shortleaseUrl = '';
-
-    public function mount(string $vehicle, string $shortleaseUrl = ''): void
+    public function mount(string $vehicle = ''): void
     {
-        if (! Rental::vehicle($vehicle)) {
+        if ($vehicle !== '' && ! Rental::vehicle($vehicle)) {
             throw new InvalidArgumentException("Unknown vehicle [{$vehicle}]");
         }
 
-        $this->vehicle = $vehicle;
-        $this->shortleaseUrl = $shortleaseUrl;
-        $this->fill(Arr::except(BookingCookie::get(), 'vehicle'));
-        $this->insurance = (string) ($this->insurances->keys()->first() ?? '');
+        $booking = BookingCookie::get();
+        $this->fixedVehicle = $vehicle !== '';
+        $this->fill(Arr::except($booking, 'vehicle'));
+        $this->selectVehicle($vehicle ?: ($booking['vehicle'] ?? ''));
+    }
+
+    #[On(RentalPeriod::UPDATED)]
+    public function updateRentalPeriod(array $booking): void
+    {
+        $this->fill(Arr::except(BookingCookie::sanitize($booking), 'vehicle'));
+        $this->resetValidation(array_keys($this->rentalPeriodRules()));
+    }
+
+    #[On('booking-updated')]
+    public function updateBooking(string $category, array $booking): void
+    {
+        $this->updateRentalPeriod($booking);
+
+        $vehicle = $booking['vehicle'] ?? '';
+
+        if (! $this->fixedVehicle && $vehicle !== $this->vehicle) {
+            $this->selectVehicle($vehicle);
+        }
     }
 
     /**
-     * Remember the period and locations for the other forms
+     * Accessories and insurances depend on the vehicle
      */
-    public function updated(string $property): void
+    private function selectVehicle(string $vehicle): void
     {
-        if (in_array($property, BookingCookie::FIELDS, true)) {
-            BookingCookie::put($this->only(BookingCookie::FIELDS));
+        if (! Rental::vehicle($vehicle)) {
+            return;
         }
+
+        $this->vehicle = $vehicle;
+        $this->reset('accessories');
+        unset($this->car, $this->availableAccessories, $this->insurances);
+        $this->insurance = (string) ($this->insurances->keys()->first() ?? '');
+        $this->resetValidation('vehicle');
     }
 
     /**
@@ -165,9 +202,22 @@ class ReservationForm extends Component
 
     public function submit(): void
     {
-        $this->validate();
+        $periodFields = array_keys($this->rentalPeriodRules());
+
+        try {
+            $this->validate();
+        } catch (ValidationException $e) {
+            // The rental period is entered in another component, which shows its own errors
+            if (Arr::hasAny($e->errors(), $periodFields)) {
+                $this->dispatch(RentalPeriod::VALIDATE);
+            }
+
+            throw $e;
+        }
 
         if (! $this->validateRentalPeriodOrder()) {
+            $this->dispatch(RentalPeriod::VALIDATE);
+
             return;
         }
 
@@ -177,6 +227,11 @@ class ReservationForm extends Component
     protected function rules(): array
     {
         return [
+            'vehicle' => ['bail', 'required', function (string $attribute, mixed $value, Closure $fail) {
+                if (! Rental::vehicle((string) $value)) {
+                    $fail(__('Choose a vehicle.', 'otomaties-carman-client'));
+                }
+            }],
             ...$this->rentalPeriodRules(),
             'accessories' => ['array'],
             'accessories.*' => ['integer', 'min:1'],
@@ -205,6 +260,7 @@ class ReservationForm extends Component
     protected function validationAttributes(): array
     {
         return [
+            'vehicle' => __('vehicle', 'otomaties-carman-client'),
             ...$this->rentalPeriodValidationAttributes(),
             'insurance' => __('insurance', 'otomaties-carman-client'),
             'discountCode' => __('discount code', 'otomaties-carman-client'),
@@ -222,8 +278,11 @@ class ReservationForm extends Component
         ];
     }
 
+    /**
+     * The chosen vehicle, null as long as no vehicle has been chosen in the booking form
+     */
     #[Computed]
-    public function car(): array
+    public function car(): ?array
     {
         return Rental::vehicle($this->vehicle);
     }
@@ -235,7 +294,7 @@ class ReservationForm extends Component
     public function availableAccessories(): Collection
     {
         return Rental::accessories()
-            ->only($this->car['accessories'])
+            ->only($this->car['accessories'] ?? [])
             ->sortByDesc('is_recommended');
     }
 
@@ -245,12 +304,38 @@ class ReservationForm extends Component
     #[Computed]
     public function insurances(): Collection
     {
-        if ($this->car['hide_insurance']) {
+        if (! $this->car || $this->car['hide_insurance']) {
             return collect();
         }
 
         return Rental::insurances()
             ->sortBy(fn (array $insurance) => $insurance['is_free'] ? 0 : PriceTable::price($insurance['prices'], 1));
+    }
+
+    /**
+     * Pickup and return location and moment, and the chosen insurance, for the overview
+     *
+     * @return array{pickup: array{location: string|null, moment: string|null}, return: array{location: string|null, moment: string|null}, insurance: string|null}
+     */
+    #[Computed]
+    public function summary(): array
+    {
+        return [
+            'pickup' => $this->summaryMoment($this->pickupLocation, $this->pickupMoment()),
+            'return' => $this->summaryMoment($this->differentReturnLocation ? $this->returnLocation : $this->pickupLocation, $this->returnMoment()),
+            'insurance' => $this->insurances->get((int) $this->insurance)['name'] ?? null,
+        ];
+    }
+
+    /**
+     * @return array{location: string|null, moment: string|null}
+     */
+    private function summaryMoment(string $location, ?Carbon $moment): array
+    {
+        return [
+            'location' => Rental::locations()->firstWhere('id', $location)['name'] ?? null,
+            'moment' => $moment ? wp_date(get_option('date_format').' '.get_option('time_format'), $moment->getTimestamp()) : null,
+        ];
     }
 
     /**
@@ -263,7 +348,7 @@ class ReservationForm extends Component
 
         $pickup = $this->pickupMoment();
         $return = $this->returnMoment();
-        if (! $this->rentalDays()) {
+        if (! $this->car || ! $this->rentalDays()) {
             return null;
         }
 

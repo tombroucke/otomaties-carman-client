@@ -6,6 +6,7 @@ use Illuminate\Support\Collection;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\Locked;
+use Livewire\Attributes\On;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 use Otomaties\CarmanClient\Booking\BookingCookie;
@@ -29,8 +30,17 @@ class BookingForm extends Component
     #[Locked]
     public bool $onBookingPage = false;
 
-    public function mount(string $category = '', string $shortleaseUrl = ''): void
+    /**
+     * Whether submitting redirects to the booking page. Without redirect, the booking is dispatched to the
+     * components on the page, e.g. a reservation form.
+     */
+    #[Locked]
+    public bool $redirect = true;
+
+    public function mount(string $category = '', string $shortleaseUrl = '', bool $redirect = true): void
     {
+        $this->redirect = $redirect;
+
         $category = $this->category ?: $category;
         $this->category = Rental::category($category) ? $category : Rental::categories()->value('slug');
         $this->shortleaseUrl = $shortleaseUrl;
@@ -58,7 +68,7 @@ class BookingForm extends Component
     }
 
     /**
-     * Update the vehicle overview on the booking page, or redirect to the booking page
+     * Update the components on the page (e.g. the vehicle overview or a reservation form), or redirect to the booking page
      */
     public function submit(): void
     {
@@ -71,7 +81,7 @@ class BookingForm extends Component
         $booking = $this->only(BookingCookie::FIELDS);
         BookingCookie::put($booking);
 
-        if ($this->onBookingPage) {
+        if ($this->onBookingPage || ! $this->redirect) {
             $this->dispatch('booking-updated', category: $this->category, booking: $booking);
 
             return;
@@ -81,6 +91,16 @@ class BookingForm extends Component
             'category' => $this->category,
             'booking' => array_filter($booking),
         ]), $this->bookingPageUrl));
+    }
+
+    /**
+     * Show the errors when the reservation form is submitted with an invalid booking
+     */
+    #[On(RentalPeriod::VALIDATE)]
+    public function validateBooking(): void
+    {
+        $this->validate();
+        $this->validateRentalPeriodOrder();
     }
 
     protected function rules(): array
@@ -94,7 +114,8 @@ class BookingForm extends Component
     protected function validationAttributes(): array
     {
         return [
-            'vehicle' => __('vehicle type', 'otomaties-carman-client'),
+            /* translators: %s: singular category name, e.g. "bestelwagen" */
+            'vehicle' => sprintf(__('%s type', 'otomaties-carman-client'), Rental::category($this->category)['singular'] ?? ''),
             ...$this->rentalPeriodValidationAttributes(),
         ];
     }

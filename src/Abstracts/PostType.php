@@ -66,6 +66,11 @@ abstract class PostType implements PostTypeContract
             'capabilities' => ['create_posts' => 'do_not_allow'],
             'map_meta_cap' => true,
             'admin_cols' => [
+                'id' => [
+                    'title' => __('ID', 'otomaties-carman-client'),
+                    'post_field' => 'ID',
+                ],
+                'title' => __('Title', 'otomaties-carman-client'),
                 'carman' => [
                     'title' => __('Carman', 'otomaties-carman-client'),
                     'function' => fn (WP_Post $post) => printf(

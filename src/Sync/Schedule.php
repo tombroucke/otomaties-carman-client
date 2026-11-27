@@ -22,7 +22,7 @@ class Schedule
             ->register(fn () => wp_schedule_event(time(), 'hourly', self::HOOK));
 
         Action::hook(self::HOOK)
-            ->register(fn () => app(Synchronizer::class)->sync());
+            ->register(fn () => app(Runner::class)->run());
 
         // Images are downloaded with wp_safe_remote_get, which refuses hosts that resolve to a local ip
         Filter::hook('http_request_host_is_external')

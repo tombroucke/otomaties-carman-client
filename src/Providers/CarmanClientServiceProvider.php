@@ -6,10 +6,12 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Livewire\Livewire;
 use Otomaties\CarmanClient\Api\Client;
+use Otomaties\CarmanClient\Assets;
 use Otomaties\CarmanClient\Console\SyncCommand;
 use Otomaties\CarmanClient\OptionsPage;
 use Otomaties\CarmanClient\Rental;
 use Otomaties\CarmanClient\Sync\Schedule;
+use Otomaties\CarmanClient\Sync\Webhook;
 use Otomaties\WpFluentHooks\Action;
 
 class CarmanClientServiceProvider extends ServiceProvider
@@ -72,6 +74,8 @@ class CarmanClientServiceProvider extends ServiceProvider
                 (new OptionsPage)->register();
             });
 
+        (new Assets)->register();
         $this->app->make(Schedule::class)->register();
+        $this->app->make(Webhook::class)->register();
     }
 }

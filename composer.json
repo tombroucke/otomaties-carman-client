@@ -21,6 +21,7 @@
     "tombroucke/wp-fluent-hooks": "^1.0",
     "roots/acorn": "^6.3",
     "johnbillion/extended-cpts": "^5.1",
+    "enshrined/svg-sanitize": "^0.21",
     "tombroucke/wp-sync-posts": "^2.4"
   },
   "scripts": {

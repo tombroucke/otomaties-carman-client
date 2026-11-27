@@ -15,6 +15,9 @@ class VehicleOverview extends Component
     #[Url]
     public string $category = '';
 
+    /**
+     * Selected option slugs, keyed by filter
+     */
     #[Url]
     public array $options = [];
 
@@ -28,6 +31,7 @@ class VehicleOverview extends Component
     {
         $category = $this->category ?: $category;
         $this->category = Rental::category($category) ? $category : Rental::categories()->value('slug');
+        $this->initializeFilters();
     }
 
     #[On('category-changed')]
@@ -54,6 +58,21 @@ class VehicleOverview extends Component
     public function resetFilters(): void
     {
         $this->reset('options');
+        $this->initializeFilters();
+    }
+
+    /**
+     * Every filter needs an array, otherwise Livewire binds its checkboxes as booleans
+     */
+    private function initializeFilters(): void
+    {
+        $filters = Rental::filters()->map(fn () => []);
+
+        $this->options = collect($this->options)
+            ->only($filters->keys())
+            ->map(fn ($options) => array_values((array) $options))
+            ->union($filters)
+            ->all();
     }
 
     #[Computed]
@@ -94,31 +113,38 @@ class VehicleOverview extends Component
         );
     }
 
+    /**
+     * Vehicles with at least one of the selected options of every filter
+     */
     #[Computed]
     public function vehicles(): Collection
     {
+        $selected = collect($this->options)->filter();
+
         return Rental::vehicles($this->category)
-            ->when($this->options, fn ($vehicles) => $vehicles->filter(
-                fn ($vehicle) => empty(array_diff($this->options, $vehicle['options']))
-            ));
+            ->filter(fn (array $vehicle) => $selected->every(
+                fn (array $options) => array_intersect($options, $vehicle['options']) !== []
+            ))
+            ->values();
     }
 
     /**
-     * Filter groups, limited to the options available in the current category
+     * Filters from the Carman settings, limited to the options available in the current category
      */
     #[Computed]
     public function filters(): Collection
     {
         $availableOptions = Rental::vehicles($this->category)->pluck('options')->flatten()->unique();
+        $options = Rental::options();
 
-        return collect([
-            'options' => [
-                'label' => __('Options', 'otomaties-carman-client'),
-                'options' => Rental::options()
-                    ->only($availableOptions)
-                    ->map(fn (array $option) => $option['name']),
-            ],
-        ])->filter(fn ($filter) => $filter['options']->isNotEmpty());
+        return Rental::filters()
+            ->map(fn (array $filter) => [
+                'label' => $filter['label'],
+                'options' => collect($filter['options'])
+                    ->intersect($availableOptions)
+                    ->mapWithKeys(fn (string $slug) => [$slug => $options[$slug]['name']]),
+            ])
+            ->filter(fn (array $filter) => $filter['options']->isNotEmpty());
     }
 
     public function render()

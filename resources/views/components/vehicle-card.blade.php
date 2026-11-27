@@ -23,7 +23,7 @@
           @endif
         </div>
         @if ($price)
-          <span class="badge bg-primary rounded-pill position-absolute end-0 top-0 m-2">
+          <span class="badge bg-primary rounded-pill position-absolute end-0 top-0 m-3">
             {{-- translators: %s: price per day --}}
             {{ sprintf(__('From %s/day', 'otomaties-carman-client'), '€' . number_format_i18n($price, fmod($price, 1) ? 2 : 0)) }}
           </span>
@@ -46,7 +46,9 @@
       <ul class="list-inline small mb-0">
         @foreach (Otomaties\CarmanClient\Facades\Rental::options()->only($vehicle['options']) as $option)
           <li class="list-inline-item">
-            @if ($option['icon_url'])
+            @if ($option['icon_svg'])
+              {!! $option['icon_svg'] !!}
+            @elseif ($option['icon_url'])
               <img
                 src="{{ $option['icon_url'] }}"
                 alt=""
