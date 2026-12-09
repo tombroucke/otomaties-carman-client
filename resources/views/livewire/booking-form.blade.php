@@ -1,6 +1,41 @@
 <div class="carman-booking-form">
+  <fieldset class="carman-booking-form__category-select d-xl-none">
+    <legend class="form-label visually-hidden">{{ __('Category', 'otomaties-carman-client') }}</legend>
+    <div class="carman-booking-form__category-select__options">
+      @foreach ($this->categories as $tab)
+        <div
+          class="carman-booking-form__category-select__option"
+          wire:key="booking-category-{{ $tab['slug'] }}"
+        >
+          <input
+            class="visually-hidden"
+            id="booking-category-{{ $tab['slug'] }}"
+            name="booking-category"
+            type="radio"
+            value="{{ $tab['slug'] }}"
+            wire:change="selectCategory($event.target.value)"
+            @checked($tab['slug'] === $this->category)
+          >
+          <label for="booking-category-{{ $tab['slug'] }}">
+            @if ($tab['icon_svg'])
+              {!! $tab['icon_svg'] !!}
+            @elseif ($tab['icon_url'])
+              <img
+                src="{{ $tab['icon_url'] }}"
+                alt=""
+                height="16"
+                style="height: 1.5em;"
+              >
+            @endif
+            <span>{{ $tab['name'] }}</span>
+          </label>
+        </div>
+      @endforeach
+    </div>
+  </fieldset>
+
   <ul
-    class="nav nav-tabs"
+    class="nav nav-tabs d-none d-xl-flex"
     role="tablist"
   >
     @foreach ($this->categories as $tab)
@@ -53,35 +88,37 @@
             wire:submit="submit"
             novalidate
           >
-            <div class="d-flex carman-booking-form__car-category__filters">
-              <div>
-                <label
-                  class="form-label"
-                  for="booking-vehicle"
-                >{{ ucfirst(sprintf(__('%s type', 'otomaties-carman-client'), $tab['singular'])) }}</label>
-                <select
-                  class="form-select @error('vehicle') is-invalid @enderror"
-                  id="booking-vehicle"
-                  wire:model="vehicle"
-                >
-                  <option value="">{{ __('Choose a vehicle', 'otomaties-carman-client') }}</option>
-                  @foreach ($this->vehicles as $option)
-                    <option
-                      value="{{ $option['id'] }}"
-                      wire:key="booking-vehicle-{{ $option['id'] }}"
-                    >{{ $option['name'] }}</option>
-                  @endforeach
-                </select>
-                @error('vehicle')
-                  <div class="invalid-feedback">{{ $message }}</div>
-                @enderror
-              </div>
+            <div class="carman-booking-form__car-category__filters">
+              <div class="row gx-3 gy-4">
+                <div class="col-12 col-md-6 col-xl">
+                  <label
+                    class="form-label"
+                    for="booking-vehicle"
+                  >{{ ucfirst(sprintf(__('%s type', 'otomaties-carman-client'), $tab['singular'])) }}</label>
+                  <select
+                    class="form-select @error('vehicle') is-invalid @enderror"
+                    id="booking-vehicle"
+                    wire:model="vehicle"
+                  >
+                    <option value="">{{ __('Choose a vehicle', 'otomaties-carman-client') }}</option>
+                    @foreach ($this->vehicles as $option)
+                      <option
+                        value="{{ $option['id'] }}"
+                        wire:key="booking-vehicle-{{ $option['id'] }}"
+                      >{{ $option['name'] }}</option>
+                    @endforeach
+                  </select>
+                  @error('vehicle')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                  @enderror
+                </div>
 
-              @include('carman-client::partials.rental-period', [
-                  'idPrefix' => 'booking',
-                  'columnClass' => 'col-lg-3',
-                  'shortleaseUrl' => $shortleaseUrl,
-              ])
+                @include('carman-client::partials.rental-period', [
+                    'idPrefix' => 'booking',
+                    'columnClass' => 'col-12 col-md-6 col-xl',
+                    'shortleaseUrl' => $shortleaseUrl,
+                ])
+              </div>
             </div>
 
             <button

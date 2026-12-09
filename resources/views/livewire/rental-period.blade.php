@@ -2,7 +2,7 @@
   <div class="row g-3">
     @include('carman-client::partials.rental-period', [
         'idPrefix' => 'rental-period',
-        'columnClass' => 'col-lg-4',
+        'columnClass' => 'col',
         'shortleaseUrl' => $shortleaseUrl,
         'live' => true,
     ])

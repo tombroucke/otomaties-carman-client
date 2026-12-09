@@ -75,12 +75,15 @@
           {{ $moment === 'pickup' ? __('Pickup date', 'otomaties-carman-client') : __('Return date', 'otomaties-carman-client') }}
         </label>
         <div
-          @class(['carman-datepicker', 'is-invalid' => $errors->has($moment . 'Date')])
+          @class([
+              'carman-datepicker',
+              'is-invalid' => $errors->has($moment . 'Date'),
+          ])
           x-data="carmanDatepicker(@js([
-              'model' => $moment . 'Date',
-              'minDateFrom' => $moment === 'return' ? 'pickupDate' : null,
-              'locale' => Otomaties\CarmanClient\Assets::datepickerLocale(),
-          ]))"
+    'model' => $moment . 'Date',
+    'minDateFrom' => $moment === 'return' ? 'pickupDate' : null,
+    'locale' => Otomaties\CarmanClient\Assets::datepickerLocale(),
+]))"
         >
           <div wire:ignore>
             <input
