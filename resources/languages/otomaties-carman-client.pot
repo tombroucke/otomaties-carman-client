@@ -1,296 +1,37 @@
-#, fuzzy
+# Copyright (C) 2026 Tom Broucke
+# This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: Otomaties Carman Client\n"
-"POT-Creation-Date: 2026-11-27 17:28+0100\n"
-"PO-Revision-Date: 2026-11-27 17:28+0100\n"
-"Last-Translator: \n"
-"Language-Team: \n"
+"Project-Id-Version: Otomaties Carman Client 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/otomaties-carman-client\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
-"X-Generator: Poedit 3.10\n"
-"X-Poedit-Basepath: ../..\n"
-"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
+"POT-Creation-Date: 2026-12-09T12:11:51+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: otomaties-carman-client\n"
-"X-Poedit-WPHeader: otomaties-carman-client.php\n"
-"X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: "
-"__;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
-"X-Poedit-SearchPath-0: .\n"
-"X-Poedit-SearchPathExcluded-0: *.min.js\n"
-"X-Poedit-SearchPathExcluded-1: resources/assets/vendor\n"
-"X-Poedit-SearchPathExcluded-2: vendor\n"
 
-#. Plugin Name of the plugin/theme
-#: otomaties-carman-client.php:4
+#. Plugin Name of the plugin
+#: otomaties-carman-client.php
 msgid "Otomaties Carman Client"
 msgstr ""
 
-#. Description of the plugin/theme
-#: otomaties-carman-client.php:5
+#. Description of the plugin
+#: otomaties-carman-client.php
 msgid "Load vehicle data from the Carman API and provide it to the front-end."
 msgstr ""
 
-#. Author of the plugin/theme
-#: otomaties-carman-client.php:7
+#. Author of the plugin
+#: otomaties-carman-client.php
 msgid "Tom Broucke"
 msgstr ""
 
-#. Author URI of the plugin/theme
-#: otomaties-carman-client.php:8
+#. Author URI of the plugin
+#: otomaties-carman-client.php
 msgid "https://tombroucke.be/"
-msgstr ""
-
-#: resources/views/components/vehicle-card.blade.php:28
-#: resources/views/livewire/reservation-form.blade.php:58
-#, python-format
-msgid "From %s/day"
-msgstr ""
-
-#: resources/views/livewire/booking-form.blade.php:61
-#, python-format
-msgid "%s type"
-msgstr ""
-
-#: resources/views/livewire/booking-form.blade.php:67
-msgid "Choose a vehicle"
-msgstr ""
-
-#: resources/views/livewire/booking-form.blade.php:94
-msgid "Calculate price"
-msgstr ""
-
-#: resources/views/livewire/booking-form.blade.php:103
-#: resources/views/livewire/reservation-form.blade.php:393
-#: resources/views/livewire/reservation-form.blade.php:408
-msgid "Loading..."
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:16
-msgid "Choose a vehicle and your rental period first."
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:18
-msgid "Check your rental period."
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:27
-msgid "Other customers also rented these accessories."
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:55
-msgid "Free"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:84
-msgid "Add"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:94
-#: resources/views/livewire/reservation-form.blade.php:260
-msgid "Insurance"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:126
-msgid "Contact details"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:138
-msgid "Professional use"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:144
-msgid "Company name"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:145
-msgid "VAT number"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:146
-msgid "First name"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:147
-msgid "Last name"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:148
-msgid "Phone number"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:149
-msgid "Email address"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:150
-msgid "Street and number"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:151
-msgid "City"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:152
-msgid "Postal code"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:182
-msgid "Remarks"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:206
-msgid "I agree to the terms and conditions"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:243
-#, python-format
-msgid "Estimated cost - %d day"
-msgid_plural "Estimated cost - %d days"
-msgstr[0] ""
-msgstr[1] ""
-
-#: resources/views/livewire/reservation-form.blade.php:245
-msgid "Estimated cost - half day"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:251
-msgid "Price"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:252
-#: resources/views/livewire/reservation-form.blade.php:290
-msgid "(incl. VAT)"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:272
-msgid "Environmental fee"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:282
-msgid "Discount %1$s (-%2$s%%)"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:289
-msgid "Total"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:298
-msgid "Discount code"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:321
-msgid "Apply"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:326
-msgid "Discount code applied."
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:333
-msgid "Free km"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:337
-msgid "Deposit"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:341
-msgid "Extra km price"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:346
-#: resources/views/livewire/reservation-form.blade.php:350
-msgid "Estimated cost"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:348
-msgid "The price could not be calculated, please try again later."
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:353
-msgid "Choose your pickup and return moment to see the estimated cost."
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:355
-msgid ""
-"Choose a vehicle and your pickup and return moment to see the estimated cost."
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:364
-#: resources/views/partials/rental-period.blade.php:67
-msgid "Pickup"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:364
-#: resources/views/partials/rental-period.blade.php:67
-msgid "Return"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:371
-msgid "Accident insurance"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:384
-msgid "Reserve"
-msgstr ""
-
-#: resources/views/livewire/vehicle-overview.blade.php:58
-msgid "Calculate / Book"
-msgstr ""
-
-#: resources/views/livewire/vehicle-overview.blade.php:68
-msgid "No vehicles match your filters."
-msgstr ""
-
-#: resources/views/livewire/vehicle-overview.blade.php:73
-msgid "Reset filters"
-msgstr ""
-
-#: resources/views/partials/rental-period.blade.php:17
-msgid "Pickup location"
-msgstr ""
-
-#: resources/views/partials/rental-period.blade.php:23
-msgid "Choose your pickup location"
-msgstr ""
-
-#: resources/views/partials/rental-period.blade.php:42
-msgid "Choose a different return location"
-msgstr ""
-
-#: resources/views/partials/rental-period.blade.php:49
-msgid "Return location"
-msgstr ""
-
-#: resources/views/partials/rental-period.blade.php:55
-msgid "Choose your return location"
-msgstr ""
-
-#: resources/views/partials/rental-period.blade.php:75
-msgid "Pickup date"
-msgstr ""
-
-#: resources/views/partials/rental-period.blade.php:75
-msgid "Return date"
-msgstr ""
-
-#: resources/views/partials/rental-period.blade.php:104
-msgid "Pickup time"
-msgstr ""
-
-#: resources/views/partials/rental-period.blade.php:104
-msgid "Return time"
-msgstr ""
-
-#: resources/views/partials/rental-period.blade.php:134
-msgid "Evening pickup possible (on weekdays & subject to availability)"
-msgstr ""
-
-#: resources/views/partials/rental-period.blade.php:139
-msgid "Renting for a longer period? Shortlease"
 msgstr ""
 
 #: src/Abstracts/PostType.php:70
@@ -301,12 +42,19 @@ msgstr ""
 msgid "Title"
 msgstr ""
 
-#: src/Abstracts/PostType.php:75 src/OptionsPage.php:20
+#: src/Abstracts/PostType.php:75
+#: src/OptionsPage.php:20
 msgid "Carman"
 msgstr ""
 
 #: src/Abstracts/PostType.php:79
 msgid "Edit in Carman"
+msgstr ""
+
+#. translators: %s: singular category name, e.g. "bestelwagen"
+#: src/Livewire/BookingForm.php:118
+#: resources/views/livewire/booking-form.blade.php:102
+msgid "%s type"
 msgstr ""
 
 #: src/Livewire/Concerns/HasRentalPeriod.php:54
@@ -345,87 +93,99 @@ msgstr ""
 msgid "The return date must be after the pickup date."
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:162
+#: src/Livewire/ReservationForm.php:169
+#: src/Livewire/ReservationForm.php:238
 msgid "Too many attempts, please try again in a minute."
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:172
+#: src/Livewire/ReservationForm.php:179
 msgid "The discount code could not be checked, please try again later."
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:178 src/Livewire/ReservationForm.php:243
+#: src/Livewire/ReservationForm.php:185
+#: src/Livewire/ReservationForm.php:267
+#: src/Livewire/ReservationForm.php:327
 msgid "This discount code is not valid."
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:232
+#: src/Livewire/ReservationForm.php:273
+msgid "Your reservation could not be sent, please try again later."
+msgstr ""
+
+#: src/Livewire/ReservationForm.php:316
 msgid "Choose a vehicle."
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:263
+#: src/Livewire/ReservationForm.php:347
 msgid "vehicle"
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:265
+#: src/Livewire/ReservationForm.php:349
 msgid "insurance"
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:266
+#: src/Livewire/ReservationForm.php:350
 msgid "discount code"
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:267
+#: src/Livewire/ReservationForm.php:351
 msgid "company name"
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:269
+#: src/Livewire/ReservationForm.php:352
+#: resources/views/livewire/reservation-form.blade.php:165
+msgid "VAT number"
+msgstr ""
+
+#: src/Livewire/ReservationForm.php:353
 msgid "first name"
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:270
+#: src/Livewire/ReservationForm.php:354
 msgid "last name"
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:271
+#: src/Livewire/ReservationForm.php:355
 msgid "phone number"
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:272
+#: src/Livewire/ReservationForm.php:356
 msgid "email address"
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:273
+#: src/Livewire/ReservationForm.php:357
 msgid "street and number"
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:274
+#: src/Livewire/ReservationForm.php:358
 msgid "postal code"
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:275
+#: src/Livewire/ReservationForm.php:359
 msgid "city"
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:276
+#: src/Livewire/ReservationForm.php:360
 msgid "remarks"
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:277
+#: src/Livewire/ReservationForm.php:361
 msgid "terms and conditions"
 msgstr ""
 
 #. translators: %s: singular category name, e.g. "bestelwagen"
 #: src/Livewire/VehicleOverview.php:82
-#, php-format
 msgid "Rent your %s today"
 msgstr ""
 
 #. translators: 1: pickup location, 2: pickup date, 3: return location, 4: return date
 #: src/Livewire/VehicleOverview.php:108
-#, php-format
 msgid "Pickup in %1$s on %2$s, return in %3$s on %4$s"
 msgstr ""
 
-#: src/OptionsPage.php:19 src/OptionsPage.php:32 src/OptionsPage.php:40
+#: src/OptionsPage.php:19
+#: src/OptionsPage.php:32
+#: src/OptionsPage.php:40
 msgid "Carman settings"
 msgstr ""
 
@@ -442,9 +202,7 @@ msgid "Webhook URL"
 msgstr ""
 
 #: src/OptionsPage.php:59
-msgid ""
-"Add this URL as a webhook in Carman, under the company profile, to update "
-"this website as soon as something changes in Carman."
+msgid "Add this URL as a webhook in Carman, under the company profile, to update this website as soon as something changes in Carman."
 msgstr ""
 
 #: src/OptionsPage.php:64
@@ -460,9 +218,7 @@ msgid "Filters"
 msgstr ""
 
 #: src/OptionsPage.php:74
-msgid ""
-"Filters in the vehicle overview. Vehicles match a filter when they have at "
-"least one of the selected options."
+msgid "Filters in the vehicle overview. Vehicles match a filter when they have at least one of the selected options."
 msgstr ""
 
 #: src/OptionsPage.php:76
@@ -503,6 +259,12 @@ msgstr ""
 
 #: src/PostTypes/CarCategory.php:20
 msgid "Vehicle categories"
+msgstr ""
+
+#: src/PostTypes/CarInsurance.php:15
+#: resources/views/livewire/reservation-form.blade.php:112
+#: resources/views/livewire/reservation-form.blade.php:284
+msgid "Insurance"
 msgstr ""
 
 #: src/PostTypes/CarInsurance.php:20
@@ -555,4 +317,276 @@ msgstr ""
 
 #: src/PostTypes/ShippingCost.php:20
 msgid "Shipping costs"
+msgstr ""
+
+#. translators: %s: price per day
+#: resources/views/components/vehicle-card.blade.php:29
+#: resources/views/livewire/reservation-form.blade.php:75
+msgid "From %s/day"
+msgstr ""
+
+#: resources/views/livewire/booking-form.blade.php:3
+msgid "Category"
+msgstr ""
+
+#: resources/views/livewire/booking-form.blade.php:108
+msgid "Choose a vehicle"
+msgstr ""
+
+#: resources/views/livewire/booking-form.blade.php:137
+msgid "Calculate price"
+msgstr ""
+
+#: resources/views/livewire/booking-form.blade.php:146
+#: resources/views/livewire/reservation-form.blade.php:428
+#: resources/views/livewire/reservation-form.blade.php:443
+msgid "Loading..."
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:10
+msgid "Thank you for your reservation!"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:12
+msgid "We have received your reservation and will contact you as soon as possible to confirm it."
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:28
+msgid "Choose a vehicle and your rental period first."
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:31
+msgid "Check your rental period."
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:41
+msgid "Other customers also rented these accessories."
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:71
+msgid "Free"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:85
+msgid "Remove %s"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:92
+msgid "Add %s"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:102
+msgid "Add"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:146
+msgid "Contact details"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:158
+msgid "Professional use"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:164
+msgid "Company name"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:166
+msgid "First name"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:167
+msgid "Last name"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:168
+msgid "Phone number"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:169
+msgid "Email address"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:170
+msgid "Street and number"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:171
+msgid "City"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:172
+msgid "Postal code"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:203
+msgid "Remarks"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:208
+msgid "Remarks (optional)"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:227
+msgid "I agree to the terms and conditions"
+msgstr ""
+
+#. translators: %d: number of days
+#: resources/views/livewire/reservation-form.blade.php:264
+msgid "Estimated cost - %d day"
+msgid_plural "Estimated cost - %d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: resources/views/livewire/reservation-form.blade.php:267
+msgid "Estimated cost - half day"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:274
+msgid "Price"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:276
+#: resources/views/livewire/reservation-form.blade.php:315
+msgid "(incl. VAT)"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:297
+msgid "Environmental fee"
+msgstr ""
+
+#. translators: 1: discount code, 2: percentage
+#: resources/views/livewire/reservation-form.blade.php:307
+msgid "Discount %1$s (-%2$s%%)"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:314
+msgid "Total"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:323
+msgid "Discount code"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:336
+msgid "Enter discount code"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:346
+msgid "Apply"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:351
+msgid "Discount code applied."
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:358
+msgid "Free km"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:362
+msgid "Deposit"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:366
+msgid "Extra km price"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:371
+#: resources/views/livewire/reservation-form.blade.php:375
+msgid "Estimated cost"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:373
+msgid "The price could not be calculated, please try again later."
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:378
+msgid "Choose your pickup and return moment to see the estimated cost."
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:381
+msgid "Choose a vehicle and your pickup and return moment to see the estimated cost."
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:391
+#: resources/views/partials/rental-period.blade.php:70
+msgid "Pickup"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:391
+#: resources/views/partials/rental-period.blade.php:70
+msgid "Return"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:399
+msgid "Accident insurance"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:419
+msgid "Reserve"
+msgstr ""
+
+#: resources/views/livewire/vehicle-overview.blade.php:60
+msgid "Calculate / Book"
+msgstr ""
+
+#: resources/views/livewire/vehicle-overview.blade.php:71
+msgid "No vehicles match your filters."
+msgstr ""
+
+#: resources/views/livewire/vehicle-overview.blade.php:77
+msgid "Reset filters"
+msgstr ""
+
+#: resources/views/partials/rental-period.blade.php:17
+msgid "Pickup location"
+msgstr ""
+
+#: resources/views/partials/rental-period.blade.php:23
+msgid "Choose your pickup location"
+msgstr ""
+
+#: resources/views/partials/rental-period.blade.php:43
+msgid "Choose a different return location"
+msgstr ""
+
+#: resources/views/partials/rental-period.blade.php:50
+msgid "Return location"
+msgstr ""
+
+#: resources/views/partials/rental-period.blade.php:56
+msgid "Choose your return location"
+msgstr ""
+
+#: resources/views/partials/rental-period.blade.php:79
+msgid "Pickup date"
+msgstr ""
+
+#: resources/views/partials/rental-period.blade.php:79
+msgid "Return date"
+msgstr ""
+
+#: resources/views/partials/rental-period.blade.php:112
+msgid "Pickup time"
+msgstr ""
+
+#: resources/views/partials/rental-period.blade.php:112
+msgid "Return time"
+msgstr ""
+
+#: resources/views/partials/rental-period.blade.php:119
+msgid "Hour"
+msgstr ""
+
+#: resources/views/partials/rental-period.blade.php:130
+msgid "Minutes"
+msgstr ""
+
+#: resources/views/partials/rental-period.blade.php:145
+msgid "Evening pickup possible (on weekdays & subject to availability)"
+msgstr ""
+
+#: resources/views/partials/rental-period.blade.php:151
+msgid "Renting for a longer period? Shortlease"
 msgstr ""

@@ -2,6 +2,17 @@
 @use('Otomaties\CarmanClient\Pricing\PriceTable')
 
 <div class="carman-reservation-form">
+  @if ($reservationId)
+    <div
+      class="alert alert-success"
+      role="status"
+    >
+      <h2 class="h4">{{ __('Thank you for your reservation!', 'otomaties-carman-client') }}</h2>
+      <p class="mb-0">
+        {{ __('We have received your reservation and will contact you as soon as possible to confirm it.', 'otomaties-carman-client') }}
+      </p>
+    </div>
+  @else
   <form
     wire:submit="submit"
     novalidate
@@ -374,6 +385,13 @@
             </dl>
           @endif
 
+          @error('reservation')
+            <div
+              class="alert alert-danger rounded-0 small mb-0"
+              role="alert"
+            >{{ $message }}</div>
+          @enderror
+
           <button
             class="carman-reservation-form__submit btn btn-primary w-100 rounded-0 text-uppercase py-3"
             type="submit"
@@ -411,4 +429,5 @@
       </div>
     </div>
   </form>
+  @endif
 </div>

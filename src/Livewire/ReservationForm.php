@@ -3,6 +3,7 @@
 namespace Otomaties\CarmanClient\Livewire;
 
 use Closure;
+use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
@@ -88,6 +89,12 @@ class ReservationForm extends Component
     public string $remarks = '';
 
     public bool $acceptTerms = false;
+
+    /**
+     * Carman ID of the reservation, once it has been sent
+     */
+    #[Locked]
+    public ?int $reservationId = null;
 
     public function mount(string $vehicle = ''): void
     {
@@ -202,6 +209,10 @@ class ReservationForm extends Component
 
     public function submit(): void
     {
+        if ($this->reservationId) {
+            return;
+        }
+
         $periodFields = array_keys($this->rentalPeriodRules());
 
         try {
@@ -221,7 +232,80 @@ class ReservationForm extends Component
             return;
         }
 
-        // TODO: send the reservation to Carman
+        // Prevent flooding Carman with reservations
+        $key = 'carman-reservation:'.request()->ip();
+        if (RateLimiter::tooManyAttempts($key, 5)) {
+            $this->addError('reservation', __('Too many attempts, please try again in a minute.', 'otomaties-carman-client'));
+
+            return;
+        }
+        RateLimiter::hit($key);
+
+        $returnLocation = $this->differentReturnLocation ? $this->returnLocation : $this->pickupLocation;
+
+        try {
+            $reservation = app(Client::class)->createReservation([
+                ...$this->pricingAttributes(),
+                'pickup_location_id' => Rental::locations()->firstWhere('id', $this->pickupLocation)['carman_id'] ?? null,
+                'dropoff_location_id' => Rental::locations()->firstWhere('id', $returnLocation)['carman_id'] ?? null,
+                'first_name' => $this->firstName,
+                'last_name' => $this->lastName,
+                'email' => $this->email,
+                'phone' => $this->phone,
+                'company_name' => $this->isBusiness ? $this->companyName : null,
+                'vat_number' => $this->isBusiness ? $this->vatNumber : null,
+                'address' => $this->street,
+                'postcode' => $this->postalCode,
+                'city' => $this->city,
+                'notes' => $this->remarks ?: null,
+                'locale' => str_starts_with(determine_locale(), 'nl') ? 'nl' : 'en',
+            ]);
+        } catch (Throwable $e) {
+            // A single use discount code could have been used since it was applied
+            if ($e instanceof RequestException && $e->response->unprocessableEntity() && $e->response->json('errors.discount_code')) {
+                $this->discount = null;
+                $this->addError('discountCode', __('This discount code is not valid.', 'otomaties-carman-client'));
+
+                return;
+            }
+
+            report($e);
+            $this->addError('reservation', __('Your reservation could not be sent, please try again later.', 'otomaties-carman-client'));
+
+            return;
+        }
+
+        $this->reservationId = $reservation['id'];
+        $this->dispatch('reservation-created', id: $reservation['id']);
+    }
+
+    /**
+     * Everything Carman needs to calculate the price, both for a quote and for the reservation itself
+     *
+     * @return array{car_id: int, pickup_date: string, pickup_time: string, dropoff_date: string, dropoff_time: string, car_insurance_id: int|null, discount_code: string|null, accessories: array<array{car_accessory_id: int, quantity: int}>}
+     */
+    private function pricingAttributes(): array
+    {
+        $pickup = $this->pickupMoment();
+        $return = $this->returnMoment();
+
+        return [
+            'car_id' => $this->car['carman_id'],
+            'pickup_date' => $pickup->format('Y-m-d'),
+            'pickup_time' => $pickup->format('H:i'),
+            'dropoff_date' => $return->format('Y-m-d'),
+            'dropoff_time' => $return->format('H:i'),
+            'car_insurance_id' => $this->insurances->get((int) $this->insurance)['id'] ?? null,
+            'discount_code' => $this->discount['code'] ?? null,
+            'accessories' => collect($this->accessories)
+                ->filter(fn (int $quantity, int $id) => $this->availableAccessories->has($id))
+                ->map(fn (int $quantity, int $id) => [
+                    'car_accessory_id' => $id,
+                    'quantity' => $quantity,
+                ])
+                ->values()
+                ->all(),
+        ];
     }
 
     protected function rules(): array
@@ -346,8 +430,6 @@ class ReservationForm extends Component
     {
         $this->quoteFailed = false;
 
-        $pickup = $this->pickupMoment();
-        $return = $this->returnMoment();
         if (! $this->car || ! $this->rentalDays()) {
             return null;
         }
@@ -355,23 +437,7 @@ class ReservationForm extends Component
         $insurance = $this->insurances->get((int) $this->insurance);
 
         try {
-            $quote = app(Client::class)->quote([
-                'car_id' => $this->car['carman_id'],
-                'pickup_date' => $pickup->format('Y-m-d'),
-                'pickup_time' => $pickup->format('H:i'),
-                'dropoff_date' => $return->format('Y-m-d'),
-                'dropoff_time' => $return->format('H:i'),
-                'car_insurance_id' => $insurance['id'] ?? null,
-                'discount_code' => $this->discount['code'] ?? null,
-                'accessories' => collect($this->accessories)
-                    ->filter(fn (int $quantity, int $id) => $this->availableAccessories->has($id))
-                    ->map(fn (int $quantity, int $id) => [
-                        'car_accessory_id' => $id,
-                        'quantity' => $quantity,
-                    ])
-                    ->values()
-                    ->all(),
-            ]);
+            $quote = app(Client::class)->quote($this->pricingAttributes());
         } catch (Throwable $e) {
             report($e);
             $this->quoteFailed = true;

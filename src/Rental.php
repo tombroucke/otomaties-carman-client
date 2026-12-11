@@ -68,6 +68,7 @@ class Rental
 
                 return [
                     'id' => $post->post_name,
+                    'carman_id' => $location['id'] ?? null,
                     'name' => $post->post_title,
                     'address' => $location['address'] ?? null,
                     'zip' => $location['zip'] ?? null,

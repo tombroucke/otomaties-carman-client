@@ -3,6 +3,7 @@
 namespace Otomaties\CarmanClient\Api;
 
 use Illuminate\Http\Client\PendingRequest;
+use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
@@ -82,6 +83,22 @@ class Client
             ->post('reservations/quote', $attributes)
             ->throw()
             ->json('data'));
+    }
+
+    /**
+     * Create a reservation. Carman calculates the price, like it does for a quote.
+     *
+     * @return array<string, mixed> The created reservation, with its id, status and calculated prices
+     *
+     * @throws RequestException When Carman rejects the reservation, e.g. with a 422 for a discount code that was used in the meantime
+     */
+    public function createReservation(array $attributes): array
+    {
+        return $this->request()
+            ->timeout(15)
+            ->post('reservations', $attributes)
+            ->throw()
+            ->json('data');
     }
 
     /**
