@@ -353,6 +353,41 @@
                   <dd class="col-4 mb-0 text-end">{{ PriceTable::format($estimate->extraKmPrice()) }}</dd>
                 @endif
               </dl>
+            @elseif ($this->exceedsMaxRentalDays)
+              @php($links = $this->longRentalLinks)
+              <div
+                class="carman-reservation-form__long-rental text-center"
+                role="status"
+              >
+                <span class="d-block text-primary mb-2">@svg('fas-circle-info', ['height' => '1.5em', 'aria-hidden' => 'true'])</span>
+                @php($shortlease = $this->car['is_available_for_short_lease'])
+                <p class="fw-semibold mb-0">
+                  @if ($shortlease)
+                    {{ __('This vehicle is available for shortlease. Contact us for more information.', 'otomaties-carman-client') }}
+                  @else
+                    {{ __('For longer periods, please contact us for a personalised quote.', 'otomaties-carman-client') }}
+                  @endif
+                </p>
+
+                @if ($links['contact'])
+                  <a
+                    class="btn btn-primary w-100 mt-4"
+                    href="{{ $links['contact'] }}"
+                  >@svg('fas-angle-right', ['height' => '1em', 'aria-hidden' => 'true']) {{ __('Contact us', 'otomaties-carman-client') }}</a>
+                @endif
+
+                @if ($shortlease && $links['shortlease'])
+                  <a
+                    class="d-inline-block link-secondary small mt-3"
+                    href="{{ $links['shortlease'] }}"
+                  >{{ __('More about shortlease', 'otomaties-carman-client') }} @svg('fas-angle-right', ['height' => '1em', 'aria-hidden' => 'true'])</a>
+                @elseif ($links['long_term_rental'])
+                  <a
+                    class="d-inline-block link-secondary small mt-3"
+                    href="{{ $links['long_term_rental'] }}"
+                  >{{ __('More about long term rental', 'otomaties-carman-client') }} @svg('fas-angle-right', ['height' => '1em', 'aria-hidden' => 'true'])</a>
+                @endif
+              </div>
             @elseif ($this->quoteFailed)
               <h2 class="h4 text-primary mb-3">{{ __('Estimated cost', 'otomaties-carman-client') }}</h2>
               <p class="mb-0">
@@ -369,6 +404,8 @@
             @endif
           </div>
 
+          {{-- Longer rentals can't be booked online, the notice above links to the contact page instead --}}
+          @unless ($this->exceedsMaxRentalDays)
           @php($summary = $this->summary)
           @if (array_filter([...$summary['pickup'], ...$summary['return'], $summary['insurance']]))
             <dl class="carman-reservation-form__summary card-body small bg-body-secondary mb-0 p-4">
@@ -411,6 +448,7 @@
               <span class="visually-hidden">{{ __('Loading...', 'otomaties-carman-client') }}</span>
             </span>
           </button>
+          @endunless
 
           <div
             class="position-absolute w-100 h-100 align-items-center justify-content-center bg-light start-0 top-0 bg-opacity-75"

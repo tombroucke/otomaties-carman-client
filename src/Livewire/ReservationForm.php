@@ -138,7 +138,7 @@ class ReservationForm extends Component
 
         $this->vehicle = $vehicle;
         $this->reset('accessories');
-        unset($this->car, $this->availableAccessories, $this->insurances);
+        unset($this->car, $this->maxRentalDays, $this->availableAccessories, $this->insurances);
         $this->insurance = (string) ($this->insurances->keys()->first() ?? '');
         $this->resetValidation('vehicle');
     }
@@ -229,6 +229,11 @@ class ReservationForm extends Component
         if (! $this->validateRentalPeriodOrder()) {
             $this->dispatch(RentalPeriod::VALIDATE);
 
+            return;
+        }
+
+        // The submit button is hidden for longer rentals, but the form can still be submitted with the enter key
+        if ($this->exceedsMaxRentalDays) {
             return;
         }
 
@@ -423,14 +428,52 @@ class ReservationForm extends Component
     }
 
     /**
-     * The cost as quoted by Carman, null as long as the rental period is incomplete or when Carman can't be reached
+     * The longest period in the price table of the vehicle, e.g. 30 days. Null when the vehicle has no prices.
+     */
+    #[Computed]
+    public function maxRentalDays(): ?int
+    {
+        $periodDays = collect($this->car['price_table'] ?? [])->max(fn (array $price) => (float) $price['period_days']);
+
+        return $periodDays ? (int) floor($periodDays) : null;
+    }
+
+    /**
+     * Whether the rental period is longer than the vehicle has prices for
+     */
+    #[Computed]
+    public function exceedsMaxRentalDays(): bool
+    {
+        return $this->maxRentalDays && $this->rentalDays() > $this->maxRentalDays;
+    }
+
+    /**
+     * Urls of the contact, long term rental and shortlease page from the Carman settings, for rentals longer than the price table
+     *
+     * @return array{contact: string|null, long_term_rental: string|null, shortlease: string|null}
+     */
+    #[Computed]
+    public function longRentalLinks(): array
+    {
+        $url = fn (string $field) => ($page = get_field($field, 'option')) ? (get_permalink($page) ?: null) : null;
+
+        return [
+            'contact' => $url('contact_page'),
+            'long_term_rental' => $url('long_term_rental_page'),
+            'shortlease' => $url('shortlease_page'),
+        ];
+    }
+
+    /**
+     * The cost as quoted by Carman, null as long as the rental period is incomplete, when it's longer than the vehicle
+     * has prices for or when Carman can't be reached
      */
     #[Computed]
     public function estimate(): ?Estimate
     {
         $this->quoteFailed = false;
 
-        if (! $this->car || ! $this->rentalDays()) {
+        if (! $this->car || ! $this->rentalDays() || $this->exceedsMaxRentalDays) {
             return null;
         }
 
