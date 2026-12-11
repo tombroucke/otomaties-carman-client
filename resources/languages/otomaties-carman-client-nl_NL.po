@@ -655,3 +655,7 @@ msgstr "Dit voertuig is beschikbaar in shortlease. Neem contact met ons op voor 
 #: resources/views/livewire/reservation-form.blade.php:399
 msgid "More about shortlease"
 msgstr "Meer over shortlease"
+
+#: src/Sync/Indicator.php:43
+msgid "Syncing Carman"
+msgstr "Carman synchroniseren"

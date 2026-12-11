@@ -10,6 +10,7 @@ use Otomaties\CarmanClient\Assets;
 use Otomaties\CarmanClient\Console\SyncCommand;
 use Otomaties\CarmanClient\OptionsPage;
 use Otomaties\CarmanClient\Rental;
+use Otomaties\CarmanClient\Sync\Indicator;
 use Otomaties\CarmanClient\Sync\Schedule;
 use Otomaties\CarmanClient\Sync\Webhook;
 use Otomaties\WpFluentHooks\Action;
@@ -77,5 +78,6 @@ class CarmanClientServiceProvider extends ServiceProvider
         (new Assets)->register();
         $this->app->make(Schedule::class)->register();
         $this->app->make(Webhook::class)->register();
+        $this->app->make(Indicator::class)->register();
     }
 }

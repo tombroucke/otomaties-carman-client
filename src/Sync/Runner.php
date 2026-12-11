@@ -18,6 +18,11 @@ class Runner
     private const PENDING_LOCK = 'carman-client.sync.queue-lock';
 
     /**
+     * Set while a sync runs. The lock itself can't be checked without taking it.
+     */
+    private const RUNNING = 'carman-client.sync.running';
+
+    /**
      * The pending sync of everything, the other pending syncs are records as "{postType}:{id}"
      */
     private const FULL = '*';
@@ -40,6 +45,14 @@ class Runner
         $this->request("{$postType}:{$id}");
     }
 
+    /**
+     * Whether a sync is running or waiting to run
+     */
+    public function isSyncing(): bool
+    {
+        return Cache::has(self::RUNNING) || Cache::has(self::PENDING);
+    }
+
     private function request(string $sync): void
     {
         $this->addPending($sync);
@@ -54,11 +67,14 @@ class Runner
             return;
         }
 
+        Cache::put(self::RUNNING, true, 600);
+
         try {
             while ($pending = $this->pullPending()) {
                 $this->runPending($pending);
             }
         } finally {
+            Cache::forget(self::RUNNING);
             $lock->release();
         }
 
