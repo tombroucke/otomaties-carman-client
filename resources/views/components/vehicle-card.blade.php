@@ -50,14 +50,14 @@
               {!! $option['icon_svg'] !!}
             @elseif ($option['icon_url'])
               <img
-                src="{{ $option['icon_url'] }}"
+                src="{{ esc_url($option['icon_url']) }}"
                 alt=""
                 height="16"
                 loading="lazy"
                 style="height: 1em;"
               >
             @endif
-            {{ $option['name'] }}
+            {!! esc_html($option['name']) !!}
           </li>
         @endforeach
       </ul>
