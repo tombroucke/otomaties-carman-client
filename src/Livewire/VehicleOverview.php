@@ -24,6 +24,12 @@ class VehicleOverview extends Component
     public array $options = [];
 
     /**
+     * Only show vehicles that are available for shortlease
+     */
+    #[Url]
+    public bool $shortlease = false;
+
+    /**
      * Booking details from the booking form
      */
     #[Url]
@@ -32,8 +38,25 @@ class VehicleOverview extends Component
     public function mount(string $category = ''): void
     {
         $category = $this->category ?: $category;
-        $this->category = Rental::category($category) ? $category : Rental::categories()->value('slug');
+        $this->category = Rental::category($category) ? $category : '';
+        $this->ensureCategory();
         $this->initializeFilters();
+    }
+
+    /**
+     * Shortlease vehicles are shown for all categories when no category is chosen, e.g. when linking to
+     * ?shortlease=1. Without the shortlease filter, the first category is shown.
+     */
+    private function ensureCategory(): void
+    {
+        if ($this->category === '' && ! $this->shortlease) {
+            $this->category = Rental::categories()->value('slug');
+        }
+    }
+
+    public function updatedShortlease(): void
+    {
+        $this->ensureCategory();
     }
 
     #[On('category-changed')]
@@ -59,7 +82,8 @@ class VehicleOverview extends Component
 
     public function resetFilters(): void
     {
-        $this->reset('options');
+        $this->reset('options', 'shortlease');
+        $this->ensureCategory();
         $this->initializeFilters();
     }
 
@@ -80,6 +104,10 @@ class VehicleOverview extends Component
     #[Computed]
     public function heading(): string
     {
+        if ($this->category === '') {
+            return __('Our shortlease vehicles', 'otomaties-carman-client');
+        }
+
         /* translators: %s: singular category name, e.g. "bestelwagen" */
         return sprintf(__('Rent your %s today', 'otomaties-carman-client'), Rental::category($this->category)['singular']);
     }
@@ -116,7 +144,8 @@ class VehicleOverview extends Component
     }
 
     /**
-     * Vehicles with at least one of the selected options of every filter
+     * Vehicles with at least one of the selected options of every filter, and available for shortlease when
+     * the shortlease filter is checked
      */
     #[Computed]
     public function vehicles(): Collection
@@ -124,6 +153,7 @@ class VehicleOverview extends Component
         $selected = collect($this->options)->filter();
 
         return Rental::vehicles($this->category)
+            ->when($this->shortlease, fn (Collection $vehicles) => $vehicles->where('is_available_for_short_lease', true))
             ->filter(fn (array $vehicle) => $selected->every(
                 fn (array $options) => array_intersect($options, $vehicle['options']) !== []
             ))
@@ -136,6 +166,15 @@ class VehicleOverview extends Component
     public function vehicleUrl(array $vehicle): string
     {
         return BookingQuery::url($vehicle['url'], Arr::except($this->booking, 'vehicle'));
+    }
+
+    /**
+     * The shortlease filter is only shown when the current category has vehicles that are available for shortlease
+     */
+    #[Computed]
+    public function hasShortlease(): bool
+    {
+        return Rental::vehicles($this->category)->contains('is_available_for_short_lease', true);
     }
 
     /**

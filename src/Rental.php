@@ -207,6 +207,7 @@ class Rental
                     'is_new' => (bool) ($car['is_new'] ?? false),
                     'is_promo' => (bool) ($car['is_promo'] ?? false),
                     'promo_percentage' => $car['promo_percentage'] ?? null,
+                    'is_available_for_short_lease' => (bool) ($car['is_available_for_short_lease'] ?? false),
                     'options' => collect($car['options'] ?? [])
                         ->map(fn (array $option) => $optionSlugs->get($option['id']))
                         ->filter()

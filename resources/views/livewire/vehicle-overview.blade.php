@@ -9,11 +9,11 @@
   @endif
 
   <div class="row g-4">
-    @unless ($this->filters->isEmpty())
+    @if ($this->filters->isNotEmpty() || $this->hasShortlease)
       <aside class="col-lg-3 carman-vehicle-overview__filters">
         @foreach ($this->filters as $key => $filter)
           <fieldset
-            class="@unless ($loop->last) border-bottom @endunless mb-3 pb-3"
+            class="@unless ($loop->last && ! $this->hasShortlease) border-bottom @endunless mb-3 pb-3"
             wire:key="filter-{{ $category }}-{{ $key }}"
           >
             <legend class="h6 text-primary carman-vehicle-overview__filters__label">{{ $filter['label'] }}</legend>
@@ -37,8 +37,29 @@
             @endforeach
           </fieldset>
         @endforeach
+
+        @if ($this->hasShortlease)
+          <fieldset
+            class="mb-3 pb-3"
+            wire:key="filter-{{ $category }}-shortlease"
+          >
+            <legend class="h6 text-primary carman-vehicle-overview__filters__label">{{ __('Shortlease', 'otomaties-carman-client') }}</legend>
+            <div class="form-check">
+              <input
+                class="form-check-input"
+                id="filter-shortlease"
+                type="checkbox"
+                wire:model.live="shortlease"
+              >
+              <label
+                class="form-check-label"
+                for="filter-shortlease"
+              >{{ __('Available for shortlease', 'otomaties-carman-client') }}</label>
+            </div>
+          </fieldset>
+        @endif
       </aside>
-    @endunless
+    @endif
 
     <div class="col carman-vehicle-overview__vehicles">
       <div
