@@ -2,12 +2,14 @@
 
 namespace Otomaties\CarmanClient\Livewire;
 
+use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Livewire\Attributes\Computed;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Url;
 use Livewire\Component;
+use Otomaties\CarmanClient\Booking\BookingQuery;
 use Otomaties\CarmanClient\Facades\Rental;
 
 class VehicleOverview extends Component
@@ -48,7 +50,7 @@ class VehicleOverview extends Component
     #[On('booking-updated')]
     public function updateBooking(string $category, array $booking): void
     {
-        $this->booking = $booking;
+        $this->booking = BookingQuery::filter($booking);
 
         if ($category !== $this->category) {
             $this->selectCategory($category);
@@ -126,6 +128,14 @@ class VehicleOverview extends Component
                 fn (array $options) => array_intersect($options, $vehicle['options']) !== []
             ))
             ->values();
+    }
+
+    /**
+     * The page of a vehicle, with the booking to prefill its rental period. The vehicle is fixed on its page.
+     */
+    public function vehicleUrl(array $vehicle): string
+    {
+        return BookingQuery::url($vehicle['url'], Arr::except($this->booking, 'vehicle'));
     }
 
     /**

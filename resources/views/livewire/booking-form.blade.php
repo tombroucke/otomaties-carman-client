@@ -90,28 +90,30 @@
           >
             <div class="carman-booking-form__car-category__filters">
               <div class="row gx-3 gy-4">
-                <div class="col-12 col-md-6 col-xl">
-                  <label
-                    class="form-label"
-                    for="booking-vehicle"
-                  >{{ ucfirst(sprintf(__('%s type', 'otomaties-carman-client'), $tab['singular'])) }}</label>
-                  <select
-                    class="form-select @error('vehicle') is-invalid @enderror"
-                    id="booking-vehicle"
-                    wire:model="vehicle"
-                  >
-                    <option value="">{{ __('Choose a vehicle', 'otomaties-carman-client') }}</option>
-                    @foreach ($this->vehicles as $option)
-                      <option
-                        value="{{ $option['id'] }}"
-                        wire:key="booking-vehicle-{{ $option['id'] }}"
-                      >{{ $option['name'] }}</option>
-                    @endforeach
-                  </select>
-                  @error('vehicle')
-                    <div class="invalid-feedback">{{ $message }}</div>
-                  @enderror
-                </div>
+                @if ($showVehicle)
+                  <div class="col-12 col-md-6 col-xl">
+                    <label
+                      class="form-label"
+                      for="booking-vehicle"
+                    >{{ ucfirst(sprintf(__('%s type', 'otomaties-carman-client'), $tab['singular'])) }}</label>
+                    <select
+                      class="form-select @error('vehicle') is-invalid @enderror"
+                      id="booking-vehicle"
+                      wire:model="vehicle"
+                    >
+                      <option value="">{{ __('Choose a vehicle', 'otomaties-carman-client') }}</option>
+                      @foreach ($this->vehicles as $option)
+                        <option
+                          value="{{ $option['id'] }}"
+                          wire:key="booking-vehicle-{{ $option['id'] }}"
+                        >{{ $option['name'] }}</option>
+                      @endforeach
+                    </select>
+                    @error('vehicle')
+                      <div class="invalid-feedback">{{ $message }}</div>
+                    @enderror
+                  </div>
+                @endif
 
                 @include('carman-client::partials.rental-period', [
                     'idPrefix' => 'booking',

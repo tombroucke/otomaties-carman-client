@@ -4,8 +4,9 @@ namespace Otomaties\CarmanClient\Livewire;
 
 use Illuminate\Support\Arr;
 use Livewire\Attributes\On;
+use Livewire\Attributes\Url;
 use Livewire\Component;
-use Otomaties\CarmanClient\Booking\BookingCookie;
+use Otomaties\CarmanClient\Booking\BookingQuery;
 use Otomaties\CarmanClient\Livewire\Concerns\HasRentalPeriod;
 
 /**
@@ -21,23 +22,29 @@ class RentalPeriod extends Component
 
     public string $shortleaseUrl = '';
 
+    /**
+     * The period and locations, kept in the url so the page can be refreshed or shared
+     */
+    #[Url]
+    public array $booking = [];
+
     public function mount(string $shortleaseUrl = ''): void
     {
         $this->shortleaseUrl = $shortleaseUrl;
-        $this->fill(Arr::except(BookingCookie::get(), 'vehicle'));
+        $this->fill(Arr::except(BookingQuery::sanitize($this->booking), 'vehicle'));
     }
 
     /**
-     * Remember the period and locations for the other forms
+     * Pass the period and locations to the reservation form and the url
      */
     public function updated(string $property): void
     {
-        if (! in_array($property, BookingCookie::FIELDS, true)) {
+        if (! in_array($property, BookingQuery::FIELDS, true)) {
             return;
         }
 
-        $period = $this->only(array_diff(BookingCookie::FIELDS, ['vehicle']));
-        BookingCookie::put($period);
+        $period = $this->only(array_diff(BookingQuery::FIELDS, ['vehicle']));
+        $this->booking = BookingQuery::filter([...$this->booking, ...$period]);
 
         $this->resetValidation($property);
         $this->dispatch(self::UPDATED, booking: $period);

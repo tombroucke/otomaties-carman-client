@@ -1,4 +1,4 @@
-@use('Otomaties\CarmanClient\Booking\BookingCookie')
+@use('Otomaties\CarmanClient\Booking\BookingQuery')
 @use('Otomaties\CarmanClient\Pricing\PriceTable')
 
 <div class="carman-reservation-form">
@@ -18,7 +18,7 @@
     novalidate
   >
     {{-- The rental period is entered in the rental period or booking form, which show their own errors --}}
-    @if ($errors->hasAny(BookingCookie::FIELDS))
+    @if ($errors->hasAny(BookingQuery::FIELDS))
       <div
         class="alert alert-danger"
         role="alert"

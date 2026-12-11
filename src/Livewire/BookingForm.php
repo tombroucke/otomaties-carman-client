@@ -9,7 +9,7 @@ use Livewire\Attributes\Locked;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Url;
 use Livewire\Component;
-use Otomaties\CarmanClient\Booking\BookingCookie;
+use Otomaties\CarmanClient\Booking\BookingQuery;
 use Otomaties\CarmanClient\Facades\Rental;
 use Otomaties\CarmanClient\Livewire\Concerns\HasRentalPeriod;
 
@@ -22,6 +22,16 @@ class BookingForm extends Component
 
     public string $vehicle = '';
 
+    /**
+     * The submitted booking, kept in the url so the page can be refreshed or shared
+     */
+    #[Url]
+    public array $booking = [];
+
+    /**
+     * The shortlease page, from the mount parameter or the Carman settings
+     */
+    #[Locked]
     public string $shortleaseUrl = '';
 
     #[Locked]
@@ -37,13 +47,21 @@ class BookingForm extends Component
     #[Locked]
     public bool $redirect = true;
 
-    public function mount(string $category = '', string $shortleaseUrl = '', bool $redirect = true): void
+    /**
+     * Whether the vehicle can be chosen. Hide it when the vehicle is chosen elsewhere, e.g. in a vehicle overview.
+     */
+    #[Locked]
+    public bool $showVehicle = true;
+
+    public function mount(string $category = '', string $shortleaseUrl = '', bool $redirect = true, bool $showVehicle = true): void
     {
         $this->redirect = $redirect;
+        $this->showVehicle = $showVehicle;
 
         $category = $this->category ?: $category;
         $this->category = Rental::category($category) ? $category : Rental::categories()->value('slug');
-        $this->shortleaseUrl = $shortleaseUrl;
+        $shortleasePage = get_field('shortlease_page', 'option');
+        $this->shortleaseUrl = $shortleaseUrl ?: ($shortleasePage ? (get_permalink($shortleasePage) ?: '') : '');
 
         $bookingPage = get_field('booking_page', 'option');
         if ($bookingPage) {
@@ -51,8 +69,11 @@ class BookingForm extends Component
             $this->onBookingPage = get_queried_object_id() === $bookingPage->ID;
         }
 
-        $query = (array) request()->query('booking', []);
-        $this->fill($query ? BookingCookie::sanitize($query) : BookingCookie::get());
+        $this->fill(BookingQuery::sanitize($this->booking));
+
+        if (! $this->showVehicle) {
+            $this->reset('vehicle');
+        }
     }
 
     public function selectCategory(string $category): void
@@ -78,19 +99,16 @@ class BookingForm extends Component
             return;
         }
 
-        $booking = $this->only(BookingCookie::FIELDS);
-        BookingCookie::put($booking);
+        $booking = $this->only(BookingQuery::FIELDS);
 
         if ($this->onBookingPage || ! $this->redirect) {
+            $this->booking = BookingQuery::filter($booking);
             $this->dispatch('booking-updated', category: $this->category, booking: $booking);
 
             return;
         }
 
-        $this->redirect(add_query_arg(urlencode_deep([
-            'category' => $this->category,
-            'booking' => array_filter($booking),
-        ]), $this->bookingPageUrl));
+        $this->redirect(BookingQuery::url(add_query_arg('category', $this->category, $this->bookingPageUrl), $booking));
     }
 
     /**
@@ -106,7 +124,7 @@ class BookingForm extends Component
     protected function rules(): array
     {
         return [
-            'vehicle' => ['required', Rule::in($this->vehicles()->pluck('id'))],
+            ...($this->showVehicle ? ['vehicle' => ['required', Rule::in($this->vehicles()->pluck('id'))]] : []),
             ...$this->rentalPeriodRules(),
         ];
     }

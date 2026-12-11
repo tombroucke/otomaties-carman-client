@@ -16,7 +16,7 @@ use Livewire\Attributes\Locked;
 use Livewire\Attributes\On;
 use Livewire\Component;
 use Otomaties\CarmanClient\Api\Client;
-use Otomaties\CarmanClient\Booking\BookingCookie;
+use Otomaties\CarmanClient\Booking\BookingQuery;
 use Otomaties\CarmanClient\Facades\Rental;
 use Otomaties\CarmanClient\Livewire\Concerns\HasRentalPeriod;
 use Otomaties\CarmanClient\Pricing\Estimate;
@@ -102,7 +102,7 @@ class ReservationForm extends Component
             throw new InvalidArgumentException("Unknown vehicle [{$vehicle}]");
         }
 
-        $booking = BookingCookie::get();
+        $booking = BookingQuery::get();
         $this->fixedVehicle = $vehicle !== '';
         $this->fill(Arr::except($booking, 'vehicle'));
         $this->selectVehicle($vehicle ?: ($booking['vehicle'] ?? ''));
@@ -111,7 +111,7 @@ class ReservationForm extends Component
     #[On(RentalPeriod::UPDATED)]
     public function updateRentalPeriod(array $booking): void
     {
-        $this->fill(Arr::except(BookingCookie::sanitize($booking), 'vehicle'));
+        $this->fill(Arr::except(BookingQuery::sanitize($booking), 'vehicle'));
         $this->resetValidation(array_keys($this->rentalPeriodRules()));
     }
 

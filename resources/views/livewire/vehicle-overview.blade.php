@@ -53,7 +53,7 @@
             <x-carman-client::vehicle-card :vehicle="$vehicle">
               <a
                 class="btn btn-primary w-100"
-                href="{{ $vehicle['url'] }}"
+                href="{{ $this->vehicleUrl($vehicle) }}"
               >
                 {{ __('Calculate / Book', 'otomaties-carman-client') }}
               </a>
