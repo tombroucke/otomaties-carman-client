@@ -2,7 +2,13 @@
 
 namespace Otomaties\CarmanClient\Sync;
 
+use Illuminate\Support\Str;
 use Otomaties\CarmanClient\Api\Client;
+use Otomaties\CarmanClient\PostTypes\Car;
+use Otomaties\CarmanClient\PostTypes\CarCategory;
+use Otomaties\CarmanClient\PostTypes\CarInsurance;
+use Otomaties\CarmanClient\PostTypes\CarOption;
+use Otomaties\CarmanClient\PostTypes\SeasonPrice;
 use Otomaties\WpFluentHooks\Action;
 use Throwable;
 use WP_REST_Request;
@@ -21,6 +27,17 @@ class Webhook
      * Requests with an older timestamp are rejected, to prevent replays
      */
     private const TOLERANCE = 300;
+
+    /**
+     * The post type of each Carman model that sends webhooks, e.g. "car_option" for a "car_option.updated" event
+     */
+    private const POST_TYPES = [
+        'car' => Car::POST_TYPE,
+        'car_category' => CarCategory::POST_TYPE,
+        'car_option' => CarOption::POST_TYPE,
+        'car_insurance' => CarInsurance::POST_TYPE,
+        'season_price' => SeasonPrice::POST_TYPE,
+    ];
 
     public function __construct(private Runner $runner, private Client $client) {}
 
@@ -58,17 +75,20 @@ class Webhook
     }
 
     /**
-     * The payload only holds the ID of the changed record, and changes affect other records too
-     * (e.g. a season price changes the car prices), so everything is synced again
+     * Only the changed record is synced, events for other models sync everything
      */
     public function handle(WP_REST_Request $request): WP_REST_Response
     {
+        $model = Str::before((string) $request->get_param('event'), '.');
+        $postType = self::POST_TYPES[$model] ?? null;
+        $id = (int) $request->get_param('id');
+
         // Quotes are calculated by Carman, so they change right away, without waiting for the sync
         $this->client->flushQuotes();
 
         // A sync takes a few seconds, Carman waits 10 seconds at most
         Action::hook('shutdown')
-            ->register(function () {
+            ->register(function () use ($postType, $id) {
                 if (function_exists('fastcgi_finish_request')) {
                     fastcgi_finish_request();
                 }
@@ -77,7 +97,11 @@ class Webhook
                 set_time_limit(0);
 
                 try {
-                    $this->runner->run();
+                    if ($postType && $id > 0) {
+                        $this->runner->runRecord($postType, $id);
+                    } else {
+                        $this->runner->run();
+                    }
                 } catch (Throwable $e) {
                     report($e);
                 }

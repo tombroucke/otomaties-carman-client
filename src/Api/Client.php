@@ -7,6 +7,7 @@ use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
+use Throwable;
 
 class Client
 {
@@ -26,6 +27,22 @@ class Client
             ->get($resource)
             ->throw()
             ->json('data', []);
+    }
+
+    /**
+     * Fetch one record of a company resource, null when it doesn't exist (anymore)
+     */
+    public function find(string $resource, int $id): ?array
+    {
+        $response = $this->request()
+            ->retry(2, 500, fn (Throwable $e) => ! ($e instanceof RequestException && $e->response->notFound()), throw: false)
+            ->get("{$resource}/{$id}");
+
+        if ($response->notFound()) {
+            return null;
+        }
+
+        return $response->throw()->json('data');
     }
 
     /**

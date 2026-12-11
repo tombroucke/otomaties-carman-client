@@ -33,6 +33,14 @@ class Synchronizer
 
     private const IMAGE_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg'];
 
+    /**
+     * The post types whose records are embedded in the records of other post types
+     */
+    private const EMBEDDED_IN = [
+        CarCategory::POST_TYPE => [Car::POST_TYPE],
+        CarOption::POST_TYPE => [Car::POST_TYPE],
+    ];
+
     public function __construct(private Client $client) {}
 
     /**
@@ -63,6 +71,38 @@ class Synchronizer
             })
             ->filter(fn (?array $records) => $records !== null);
 
+        return $this->withSvgUploads(fn () => $this->save($records, $progress));
+    }
+
+    /**
+     * Sync one record after it changed in Carman. A record that no longer exists is deleted.
+     * The post types that embed the record are synced again as well, e.g. a car holds its category and options.
+     */
+    public function syncRecord(string $postType, int $id): void
+    {
+        $record = $this->client->find($this->resources()[$postType]['endpoint'], $id);
+
+        $this->withSvgUploads(function () use ($postType, $id, $record) {
+            if ($record === null) {
+                $this->deletePost($postType, $id);
+            } else {
+                $this->syncer($postType, [$record])->execute(cleanUp: false);
+            }
+
+            foreach (self::EMBEDDED_IN[$postType] ?? [] as $embeddingPostType) {
+                $this->syncer($embeddingPostType, $this->client->all($this->resources()[$embeddingPostType]['endpoint']))->execute();
+            }
+        });
+    }
+
+    /**
+     * @template T
+     *
+     * @param  callable(): T  $callback
+     * @return T
+     */
+    private function withSvgUploads(callable $callback): mixed
+    {
         // Icons are svg files, which WordPress doesn't allow by default. Only the sync may upload them,
         // as svg files can contain scripts
         Filter::hook('upload_mimes')
@@ -81,7 +121,7 @@ class Synchronizer
             });
 
         try {
-            return $this->save($records, $progress);
+            return $callback();
         } finally {
             Filter::hook('upload_mimes')->deregister(self::SVG_FILTER);
             Filter::hook('wp_handle_sideload_prefilter')->deregister(self::SVG_FILTER);
@@ -97,17 +137,7 @@ class Synchronizer
         return collect($this->resources())
             ->only($records->keys())
             ->map(function (array $resource, string $postType) use ($records, $progress) {
-                $syncer = new Syncer($postType);
-
-                foreach ($records->get($postType) as $record) {
-                    $syncer->addPost($this->postArgs($record, $resource['map']($record)), [
-                        'by' => 'meta_value',
-                        'key' => 'carman_id',
-                        'value' => $record['id'],
-                    ]);
-                }
-
-                $count = count($syncer->execute());
+                $count = count($this->syncer($postType, $records->get($postType))->execute());
 
                 if ($progress) {
                     $progress($postType, $count);
@@ -116,6 +146,41 @@ class Synchronizer
                 return $count;
             })
             ->all();
+    }
+
+    /**
+     * A syncer with a post for every record, matched to the existing posts by their Carman ID
+     */
+    private function syncer(string $postType, array $records): Syncer
+    {
+        $map = $this->resources()[$postType]['map'];
+        $syncer = new Syncer($postType);
+
+        foreach ($records as $record) {
+            $syncer->addPost($this->postArgs($record, $map($record)), [
+                'by' => 'meta_value',
+                'key' => 'carman_id',
+                'value' => $record['id'],
+            ]);
+        }
+
+        return $syncer;
+    }
+
+    private function deletePost(string $postType, int $id): void
+    {
+        $postIds = get_posts([
+            'post_type' => $postType,
+            'post_status' => get_post_stati(),
+            'posts_per_page' => -1,
+            'fields' => 'ids',
+            'meta_key' => 'carman_id',
+            'meta_value' => $id,
+        ]);
+
+        foreach ($postIds as $postId) {
+            wp_delete_post($postId, true);
+        }
     }
 
     /**
