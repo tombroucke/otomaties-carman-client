@@ -8,6 +8,7 @@ use Livewire\Attributes\Url;
 use Livewire\Component;
 use Otomaties\CarmanClient\Booking\BookingQuery;
 use Otomaties\CarmanClient\Livewire\Concerns\HasRentalPeriod;
+use Otomaties\CarmanClient\Livewire\Concerns\TranslatesValidationMessages;
 
 /**
  * Pickup and return locations and moments for the reservation form, which receives every change
@@ -15,6 +16,7 @@ use Otomaties\CarmanClient\Livewire\Concerns\HasRentalPeriod;
 class RentalPeriod extends Component
 {
     use HasRentalPeriod;
+    use TranslatesValidationMessages;
 
     public const UPDATED = 'rental-period-updated';
 

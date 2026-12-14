@@ -19,6 +19,7 @@ use Otomaties\CarmanClient\Api\Client;
 use Otomaties\CarmanClient\Booking\BookingQuery;
 use Otomaties\CarmanClient\Facades\Rental;
 use Otomaties\CarmanClient\Livewire\Concerns\HasRentalPeriod;
+use Otomaties\CarmanClient\Livewire\Concerns\TranslatesValidationMessages;
 use Otomaties\CarmanClient\Pricing\Estimate;
 use Otomaties\CarmanClient\Pricing\PriceTable;
 use Throwable;
@@ -31,6 +32,7 @@ use Throwable;
 class ReservationForm extends Component
 {
     use HasRentalPeriod;
+    use TranslatesValidationMessages;
 
     #[Locked]
     public string $vehicle = '';

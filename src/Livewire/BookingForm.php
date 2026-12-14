@@ -12,10 +12,12 @@ use Livewire\Component;
 use Otomaties\CarmanClient\Booking\BookingQuery;
 use Otomaties\CarmanClient\Facades\Rental;
 use Otomaties\CarmanClient\Livewire\Concerns\HasRentalPeriod;
+use Otomaties\CarmanClient\Livewire\Concerns\TranslatesValidationMessages;
 
 class BookingForm extends Component
 {
     use HasRentalPeriod;
+    use TranslatesValidationMessages;
 
     #[Url]
     public string $category = '';
