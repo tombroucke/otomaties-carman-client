@@ -4,7 +4,9 @@ namespace Otomaties\CarmanClient\Abstracts;
 
 use Otomaties\CarmanClient\Contracts\PostType as PostTypeContract;
 use Otomaties\CarmanClient\OptionsPage;
+use Otomaties\WpFluentHooks\Action;
 use Otomaties\WpFluentHooks\Filter;
+use WP_Admin_Bar;
 use WP_Post;
 
 /**
@@ -30,6 +32,26 @@ abstract class PostType implements PostTypeContract
         if (! $this->editable()) {
             $this->lock();
         }
+
+        $this->addAdminBarLink();
+    }
+
+    /**
+     * Link to the record in Carman from its page on the website, like the Carman column in the admin
+     */
+    protected function addAdminBarLink(): void
+    {
+        Action::hook('admin_bar_menu')
+            ->when(fn () => ! is_admin() && is_singular(static::POST_TYPE) && current_user_can('edit_posts'))
+            ->register(fn (WP_Admin_Bar $wpAdminBar) => $wpAdminBar->add_node([
+                'id' => 'carman-edit',
+                'title' => __('Edit in Carman', 'otomaties-carman-client'),
+                'href' => $this->carmanUrl((int) get_post_meta(get_queried_object_id(), 'carman_id', true)),
+                'meta' => [
+                    'target' => '_blank',
+                    'rel' => 'noopener',
+                ],
+            ]), priority: 80);
     }
 
     /**
