@@ -71,7 +71,11 @@ class Synchronizer
             })
             ->filter(fn (?array $records) => $records !== null);
 
-        return $this->withSvgUploads(fn () => $this->save($records, $progress));
+        $counts = $this->withSvgUploads(fn () => $this->save($records, $progress));
+
+        $this->purgeCaches();
+
+        return $counts;
     }
 
     /**
@@ -93,6 +97,22 @@ class Synchronizer
                 $this->syncer($embeddingPostType, $this->client->all($this->resources()[$embeddingPostType]['endpoint']))->execute();
             }
         });
+
+        $this->purgeCaches();
+    }
+
+    /**
+     * Purge the page caches, so the synced data shows up right away
+     */
+    private function purgeCaches(): void
+    {
+        // Super Page Cache (Cloudflare)
+        do_action('swcfpc_purge_cache');
+
+        // WP Rocket
+        if (function_exists('rocket_clean_domain')) {
+            rocket_clean_domain();
+        }
     }
 
     /**
