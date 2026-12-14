@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-11T13:26:58+00:00\n"
+"POT-Creation-Date: 2026-12-14T10:03:14+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: otomaties-carman-client\n"
@@ -52,7 +52,7 @@ msgid "Edit in Carman"
 msgstr ""
 
 #. translators: %s: singular category name, e.g. "bestelwagen"
-#: src/Livewire/BookingForm.php:136
+#: src/Livewire/BookingForm.php:138
 #: resources/views/livewire/booking-form.blade.php:103
 msgid "%s type"
 msgstr ""
@@ -93,83 +93,143 @@ msgstr ""
 msgid "The return date must be after the pickup date."
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:169
-#: src/Livewire/ReservationForm.php:243
+#. translators: :Attribute: field name, keep the placeholder as is
+#: src/Livewire/Concerns/TranslatesValidationMessages.php:15
+msgid ":Attribute is required."
+msgstr ""
+
+#. translators: :Attribute: field name, keep the placeholder as is
+#: src/Livewire/Concerns/TranslatesValidationMessages.php:17
+msgid ":Attribute must be accepted."
+msgstr ""
+
+#. translators: :Attribute: field name, keep the placeholder as is
+#: src/Livewire/Concerns/TranslatesValidationMessages.php:19
+msgid ":Attribute must be a valid email address."
+msgstr ""
+
+#. translators: :attribute: field name, keep the placeholder as is
+#: src/Livewire/Concerns/TranslatesValidationMessages.php:21
+msgid "The selected :attribute is not valid."
+msgstr ""
+
+#. translators: :Attribute: field name, keep the placeholder as is
+#: src/Livewire/Concerns/TranslatesValidationMessages.php:23
+msgid ":Attribute is not a valid date."
+msgstr ""
+
+#. translators: :Attribute: field name, :date: other field name, keep the placeholders as is
+#: src/Livewire/Concerns/TranslatesValidationMessages.php:25
+msgid ":Attribute must be on or after the :date."
+msgstr ""
+
+#. translators: :Attribute: field name, keep the placeholder as is
+#: src/Livewire/Concerns/TranslatesValidationMessages.php:27
+msgid ":Attribute cannot be in the past."
+msgstr ""
+
+#. translators: :Attribute: field name, keep the placeholder as is
+#: src/Livewire/Concerns/TranslatesValidationMessages.php:29
+msgid ":Attribute must be text."
+msgstr ""
+
+#. translators: :Attribute: field name, keep the placeholder as is
+#: src/Livewire/Concerns/TranslatesValidationMessages.php:31
+msgid ":Attribute must be a whole number."
+msgstr ""
+
+#. translators: :Attribute: field name, keep the placeholder as is
+#: src/Livewire/Concerns/TranslatesValidationMessages.php:33
+msgid ":Attribute is not valid."
+msgstr ""
+
+#. translators: :Attribute: field name, :min: minimum, keep the placeholders as is
+#: src/Livewire/Concerns/TranslatesValidationMessages.php:35
+msgid ":Attribute must be at least :min."
+msgstr ""
+
+#. translators: :Attribute: field name, :max: maximum number of characters, keep the placeholders as is
+#: src/Livewire/Concerns/TranslatesValidationMessages.php:37
+msgid ":Attribute may not be longer than :max characters."
+msgstr ""
+
+#: src/Livewire/ReservationForm.php:171
+#: src/Livewire/ReservationForm.php:245
 msgid "Too many attempts, please try again in a minute."
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:179
+#: src/Livewire/ReservationForm.php:181
 msgid "The discount code could not be checked, please try again later."
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:185
-#: src/Livewire/ReservationForm.php:272
-#: src/Livewire/ReservationForm.php:332
+#: src/Livewire/ReservationForm.php:187
+#: src/Livewire/ReservationForm.php:274
+#: src/Livewire/ReservationForm.php:334
 msgid "This discount code is not valid."
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:278
+#: src/Livewire/ReservationForm.php:280
 msgid "Your reservation could not be sent, please try again later."
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:321
+#: src/Livewire/ReservationForm.php:323
 msgid "Choose a vehicle."
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:352
+#: src/Livewire/ReservationForm.php:354
 msgid "vehicle"
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:354
+#: src/Livewire/ReservationForm.php:356
 msgid "insurance"
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:355
+#: src/Livewire/ReservationForm.php:357
 msgid "discount code"
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:356
+#: src/Livewire/ReservationForm.php:358
 msgid "company name"
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:357
+#: src/Livewire/ReservationForm.php:359
 #: resources/views/livewire/reservation-form.blade.php:165
 msgid "VAT number"
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:358
+#: src/Livewire/ReservationForm.php:360
 msgid "first name"
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:359
+#: src/Livewire/ReservationForm.php:361
 msgid "last name"
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:360
+#: src/Livewire/ReservationForm.php:362
 msgid "phone number"
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:361
+#: src/Livewire/ReservationForm.php:363
 msgid "email address"
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:362
+#: src/Livewire/ReservationForm.php:364
 msgid "street and number"
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:363
+#: src/Livewire/ReservationForm.php:365
 msgid "postal code"
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:364
+#: src/Livewire/ReservationForm.php:366
 msgid "city"
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:365
+#: src/Livewire/ReservationForm.php:367
 msgid "remarks"
 msgstr ""
 
-#: src/Livewire/ReservationForm.php:366
+#: src/Livewire/ReservationForm.php:368
 msgid "terms and conditions"
 msgstr ""
 
@@ -288,7 +348,7 @@ msgstr ""
 
 #: src/PostTypes/CarInsurance.php:15
 #: resources/views/livewire/reservation-form.blade.php:112
-#: resources/views/livewire/reservation-form.blade.php:284
+#: resources/views/livewire/reservation-form.blade.php:329
 msgid "Insurance"
 msgstr ""
 
@@ -367,8 +427,8 @@ msgid "Calculate price"
 msgstr ""
 
 #: resources/views/livewire/booking-form.blade.php:148
-#: resources/views/livewire/reservation-form.blade.php:467
-#: resources/views/livewire/reservation-form.blade.php:483
+#: resources/views/livewire/reservation-form.blade.php:525
+#: resources/views/livewire/reservation-form.blade.php:541
 msgid "Loading..."
 msgstr ""
 
@@ -460,119 +520,126 @@ msgstr ""
 msgid "I agree to the terms and conditions"
 msgstr ""
 
+#: resources/views/livewire/reservation-form.blade.php:272
+#: resources/views/livewire/reservation-form.blade.php:359
+msgid "Total"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:274
+#: resources/views/livewire/reservation-form.blade.php:321
+#: resources/views/livewire/reservation-form.blade.php:360
+msgid "(incl. VAT)"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:277
+#: resources/views/livewire/reservation-form.blade.php:457
+#: resources/views/livewire/reservation-form.blade.php:466
+msgid "Estimated cost"
+msgstr ""
+
+#: resources/views/livewire/reservation-form.blade.php:280
+msgid "Details"
+msgstr ""
+
 #. translators: %d: number of days
-#: resources/views/livewire/reservation-form.blade.php:264
+#: resources/views/livewire/reservation-form.blade.php:307
 msgid "Estimated cost - %d day"
 msgid_plural "Estimated cost - %d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: resources/views/livewire/reservation-form.blade.php:267
+#: resources/views/livewire/reservation-form.blade.php:310
 msgid "Estimated cost - half day"
 msgstr ""
 
-#: resources/views/livewire/reservation-form.blade.php:274
+#: resources/views/livewire/reservation-form.blade.php:319
 msgid "Price"
 msgstr ""
 
-#: resources/views/livewire/reservation-form.blade.php:276
-#: resources/views/livewire/reservation-form.blade.php:315
-msgid "(incl. VAT)"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:297
+#: resources/views/livewire/reservation-form.blade.php:342
 msgid "Environmental fee"
 msgstr ""
 
 #. translators: 1: discount code, 2: percentage
-#: resources/views/livewire/reservation-form.blade.php:307
+#: resources/views/livewire/reservation-form.blade.php:352
 msgid "Discount %1$s (-%2$s%%)"
 msgstr ""
 
-#: resources/views/livewire/reservation-form.blade.php:314
-msgid "Total"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:323
+#: resources/views/livewire/reservation-form.blade.php:368
 msgid "Discount code"
 msgstr ""
 
-#: resources/views/livewire/reservation-form.blade.php:336
+#: resources/views/livewire/reservation-form.blade.php:381
 msgid "Enter discount code"
 msgstr ""
 
-#: resources/views/livewire/reservation-form.blade.php:346
+#: resources/views/livewire/reservation-form.blade.php:391
 msgid "Apply"
 msgstr ""
 
-#: resources/views/livewire/reservation-form.blade.php:351
+#: resources/views/livewire/reservation-form.blade.php:396
 msgid "Discount code applied."
 msgstr ""
 
-#: resources/views/livewire/reservation-form.blade.php:358
+#: resources/views/livewire/reservation-form.blade.php:405
 msgid "Free km"
 msgstr ""
 
-#: resources/views/livewire/reservation-form.blade.php:362
+#: resources/views/livewire/reservation-form.blade.php:409
 msgid "Deposit"
 msgstr ""
 
-#: resources/views/livewire/reservation-form.blade.php:366
+#: resources/views/livewire/reservation-form.blade.php:413
 msgid "Extra km price"
 msgstr ""
 
-#: resources/views/livewire/reservation-form.blade.php:380
+#: resources/views/livewire/reservation-form.blade.php:427
 msgid "This vehicle is available for shortlease. Contact us for more information."
 msgstr ""
 
-#: resources/views/livewire/reservation-form.blade.php:383
+#: resources/views/livewire/reservation-form.blade.php:430
 msgid "For longer periods, please contact us for a personalised quote."
 msgstr ""
 
-#: resources/views/livewire/reservation-form.blade.php:392
+#: resources/views/livewire/reservation-form.blade.php:439
 msgid "Contact us"
 msgstr ""
 
-#: resources/views/livewire/reservation-form.blade.php:399
+#: resources/views/livewire/reservation-form.blade.php:446
 msgid "More about shortlease"
 msgstr ""
 
-#: resources/views/livewire/reservation-form.blade.php:404
+#: resources/views/livewire/reservation-form.blade.php:451
 msgid "More about long term rental"
 msgstr ""
 
-#: resources/views/livewire/reservation-form.blade.php:408
-#: resources/views/livewire/reservation-form.blade.php:412
-msgid "Estimated cost"
-msgstr ""
-
-#: resources/views/livewire/reservation-form.blade.php:410
+#: resources/views/livewire/reservation-form.blade.php:460
 msgid "The price could not be calculated, please try again later."
 msgstr ""
 
-#: resources/views/livewire/reservation-form.blade.php:415
+#: resources/views/livewire/reservation-form.blade.php:470
 msgid "Choose your pickup and return moment to see the estimated cost."
 msgstr ""
 
-#: resources/views/livewire/reservation-form.blade.php:418
+#: resources/views/livewire/reservation-form.blade.php:473
 msgid "Choose a vehicle and your pickup and return moment to see the estimated cost."
 msgstr ""
 
-#: resources/views/livewire/reservation-form.blade.php:430
-#: resources/views/partials/rental-period.blade.php:70
+#: resources/views/livewire/reservation-form.blade.php:483
+#: resources/views/partials/rental-period.blade.php:71
 msgid "Pickup"
 msgstr ""
 
-#: resources/views/livewire/reservation-form.blade.php:430
-#: resources/views/partials/rental-period.blade.php:70
+#: resources/views/livewire/reservation-form.blade.php:483
+#: resources/views/partials/rental-period.blade.php:71
 msgid "Return"
 msgstr ""
 
-#: resources/views/livewire/reservation-form.blade.php:438
+#: resources/views/livewire/reservation-form.blade.php:491
 msgid "Accident insurance"
 msgstr ""
 
-#: resources/views/livewire/reservation-form.blade.php:458
+#: resources/views/livewire/reservation-form.blade.php:516
 msgid "Reserve"
 msgstr ""
 
@@ -596,54 +663,54 @@ msgstr ""
 msgid "Reset filters"
 msgstr ""
 
-#: resources/views/partials/rental-period.blade.php:17
+#: resources/views/partials/rental-period.blade.php:18
 msgid "Pickup location"
 msgstr ""
 
-#: resources/views/partials/rental-period.blade.php:23
+#: resources/views/partials/rental-period.blade.php:24
 msgid "Choose your pickup location"
 msgstr ""
 
-#: resources/views/partials/rental-period.blade.php:43
+#: resources/views/partials/rental-period.blade.php:44
 msgid "Choose a different return location"
 msgstr ""
 
-#: resources/views/partials/rental-period.blade.php:50
+#: resources/views/partials/rental-period.blade.php:51
 msgid "Return location"
 msgstr ""
 
-#: resources/views/partials/rental-period.blade.php:56
+#: resources/views/partials/rental-period.blade.php:57
 msgid "Choose your return location"
 msgstr ""
 
-#: resources/views/partials/rental-period.blade.php:79
+#: resources/views/partials/rental-period.blade.php:80
 msgid "Pickup date"
 msgstr ""
 
-#: resources/views/partials/rental-period.blade.php:79
+#: resources/views/partials/rental-period.blade.php:80
 msgid "Return date"
 msgstr ""
 
-#: resources/views/partials/rental-period.blade.php:112
+#: resources/views/partials/rental-period.blade.php:113
 msgid "Pickup time"
 msgstr ""
 
-#: resources/views/partials/rental-period.blade.php:112
+#: resources/views/partials/rental-period.blade.php:113
 msgid "Return time"
 msgstr ""
 
-#: resources/views/partials/rental-period.blade.php:119
+#: resources/views/partials/rental-period.blade.php:120
 msgid "Hour"
 msgstr ""
 
-#: resources/views/partials/rental-period.blade.php:130
+#: resources/views/partials/rental-period.blade.php:131
 msgid "Minutes"
 msgstr ""
 
-#: resources/views/partials/rental-period.blade.php:145
+#: resources/views/partials/rental-period.blade.php:146
 msgid "Evening pickup possible (on weekdays & subject to availability)"
 msgstr ""
 
-#: resources/views/partials/rental-period.blade.php:151
+#: resources/views/partials/rental-period.blade.php:152
 msgid "Renting for a longer period? Shortlease"
 msgstr ""
