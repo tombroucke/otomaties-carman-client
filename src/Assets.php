@@ -12,6 +12,8 @@ class Assets
 {
     public const DATEPICKER = 'carman-client-datepicker';
 
+    public const FORM_ERRORS = 'carman-client-form-errors';
+
     private const FLATPICKR = 'carman-client-flatpickr';
 
     private const FLATPICKR_VERSION = '4.6.13';
@@ -33,6 +35,7 @@ class Assets
 
                 // Livewire prints its scripts in wp_footer before the footer scripts, but only starts Alpine on DOMContentLoaded
                 wp_register_script(self::DATEPICKER, $this->url('js/datepicker.js'), $dependencies, (string) filemtime(self::path('js/datepicker.js')), true);
+                wp_register_script(self::FORM_ERRORS, $this->url('js/form-errors.js'), [], (string) filemtime(self::path('js/form-errors.js')), true);
             });
     }
 
@@ -40,6 +43,11 @@ class Assets
     {
         wp_enqueue_style(self::FLATPICKR);
         wp_enqueue_script(self::DATEPICKER);
+    }
+
+    public static function enqueueFormErrors(): void
+    {
+        wp_enqueue_script(self::FORM_ERRORS);
     }
 
     /**

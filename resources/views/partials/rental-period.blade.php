@@ -9,6 +9,7 @@
 
 @php($wireModel = $live ?? false ? 'wire:model.live' : 'wire:model')
 @php(Otomaties\CarmanClient\Assets::enqueueDatepicker())
+@php(Otomaties\CarmanClient\Assets::enqueueFormErrors())
 
 <div class="{{ $columnClass }}">
   <label
