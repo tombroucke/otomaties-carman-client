@@ -7,6 +7,7 @@ use Illuminate\Support\Str;
 use Livewire\Livewire;
 use Otomaties\CarmanClient\Api\Client;
 use Otomaties\CarmanClient\Assets;
+use Otomaties\CarmanClient\Carman;
 use Otomaties\CarmanClient\Console\SyncCommand;
 use Otomaties\CarmanClient\OptionsPage;
 use Otomaties\CarmanClient\Rental;
@@ -73,6 +74,20 @@ class CarmanClientServiceProvider extends ServiceProvider
             ->when(fn () => function_exists('acf_add_options_sub_page'))
             ->register(function () {
                 (new OptionsPage)->register();
+            });
+
+
+
+        Action::hook('admin_notices')
+            ->when(fn() => get_current_screen()?->id === 'toplevel_page_carman-client-settings')
+            ->register(function() {
+                echo view('carman-client::partials.notice', [
+                    'type' => 'warning',
+                    'message' => sprintf(
+                        __('Visit <a href="%s" target="_blank">Carman</a> to make changes to your inventory', 'sage'),
+                        Carman::url()
+                        )
+                ]);
             });
 
         (new Assets)->register();

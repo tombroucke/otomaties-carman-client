@@ -32,6 +32,7 @@ class Car extends PostType
             'exclude_from_search' => false,
             'has_archive' => false,
             'show_in_nav_menus' => true,
+            'show_in_menu' => false,
             'rewrite' => [
                 'slug' => config('carman-client.car_slug'),
                 'with_front' => false,

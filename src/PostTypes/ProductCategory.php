@@ -24,6 +24,7 @@ class ProductCategory extends PostType
     {
         return [
             ...parent::args(),
+            'show_in_menu' => false,
             'labels' => [
                 'all_items' => $this->pluralName()
             ]

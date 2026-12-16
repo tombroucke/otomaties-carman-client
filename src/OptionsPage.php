@@ -2,6 +2,7 @@
 
 namespace Otomaties\CarmanClient;
 
+use Illuminate\Support\Facades\Blade;
 use Otomaties\CarmanClient\PostTypes\CarOption;
 use Otomaties\CarmanClient\Sync\Webhook;
 use Otomaties\WpFluentHooks\Action;
@@ -23,17 +24,6 @@ class OptionsPage
             'icon_url' => 'dashicons-car',
             'redirect' => false,
         ]);
-
-        // The post types are added to the menu first, so WordPress would link "Carman" to the first post type
-        // and leave the settings page without a submenu item
-        Action::hook('admin_menu')
-            ->register(fn () => add_submenu_page(
-                self::SLUG,
-                __('Carman settings', 'otomaties-carman-client'),
-                __('Settings', 'otomaties-carman-client'),
-                'manage_options',
-                self::SLUG,
-            ), priority: 100);
 
         acf_add_local_field_group([
             'key' => 'group_carman_client_settings',
