@@ -2,6 +2,7 @@
 
 namespace Otomaties\CarmanClient\Abstracts;
 
+use Otomaties\CarmanClient\Carman;
 use Otomaties\CarmanClient\Contracts\PostType as PostTypeContract;
 use Otomaties\CarmanClient\OptionsPage;
 use Otomaties\WpFluentHooks\Action;
@@ -46,7 +47,7 @@ abstract class PostType implements PostTypeContract
             ->register(fn (WP_Admin_Bar $wpAdminBar) => $wpAdminBar->add_node([
                 'id' => 'carman-edit',
                 'title' => __('Edit in Carman', 'otomaties-carman-client'),
-                'href' => $this->carmanUrl((int) get_post_meta(get_queried_object_id(), 'carman_id', true)),
+                'href' => Carman::resourceUrl(static::CARMAN_RESOURCE, (int) get_post_meta(get_queried_object_id(), 'carman_id', true)),
                 'meta' => [
                     'target' => '_blank',
                     'rel' => 'noopener',
@@ -97,29 +98,12 @@ abstract class PostType implements PostTypeContract
                     'title' => __('Carman', 'otomaties-carman-client'),
                     'function' => fn (WP_Post $post) => printf(
                         '<a href="%s" target="_blank" rel="noopener">%s</a>',
-                        esc_url($this->carmanUrl((int) get_post_meta($post->ID, 'carman_id', true))),
+                        esc_url(Carman::resourceUrl(static::CARMAN_RESOURCE, (int) get_post_meta($post->ID, 'carman_id', true))),
                         esc_html__('Edit in Carman', 'otomaties-carman-client'),
                     ),
                 ],
             ],
         ];
-    }
-
-    /**
-     * Edit page of the record in the Carman app
-     */
-    protected function carmanUrl(int $carmanId): string
-    {
-        return implode('/', [
-            rtrim(config('carman-client.app_url'), '/'),
-            config('carman-client.company'),
-            $this->carmanPath($carmanId),
-        ]);
-    }
-
-    protected function carmanPath(int $carmanId): string
-    {
-        return static::CARMAN_RESOURCE.'/'.$carmanId.'/edit';
     }
 
     /**
