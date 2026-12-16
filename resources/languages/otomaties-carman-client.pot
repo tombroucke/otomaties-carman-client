@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T16:12:03+00:00\n"
+"POT-Creation-Date: 2026-12-16T18:50:28+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: otomaties-carman-client\n"
@@ -48,7 +48,7 @@ msgid "Title"
 msgstr ""
 
 #: src/Abstracts/PostType.php:98
-#: src/OptionsPage.php:21
+#: src/OptionsPage.php:19
 msgid "Carman"
 msgstr ""
 
@@ -248,76 +248,76 @@ msgstr ""
 msgid "Pickup in %1$s on %2$s, return in %3$s on %4$s"
 msgstr ""
 
-#: src/OptionsPage.php:20
-#: src/OptionsPage.php:30
+#: src/OptionsPage.php:18
+#: src/OptionsPage.php:28
 msgid "Carman settings"
 msgstr ""
 
-#: src/OptionsPage.php:34
+#: src/OptionsPage.php:32
 msgid "Booking page"
 msgstr ""
 
-#: src/OptionsPage.php:43
+#: src/OptionsPage.php:41
 msgid "Contact page"
 msgstr ""
 
-#: src/OptionsPage.php:49
+#: src/OptionsPage.php:47
 msgid "Linked from the reservation form when the rental period is longer than the vehicle has prices for."
 msgstr ""
 
-#: src/OptionsPage.php:53
+#: src/OptionsPage.php:51
 msgid "Shortlease page"
 msgstr ""
 
-#: src/OptionsPage.php:59
+#: src/OptionsPage.php:57
 msgid "Linked at the bottom of the booking form, and from the reservation form when the rental period is longer than the vehicle has prices for."
 msgstr ""
 
-#: src/OptionsPage.php:63
+#: src/OptionsPage.php:61
 msgid "Shortlease form"
 msgstr ""
 
-#: src/OptionsPage.php:67
+#: src/OptionsPage.php:65
 msgid "Shortcode of the form on the shortlease page of a vehicle."
 msgstr ""
 
-#: src/OptionsPage.php:71
+#: src/OptionsPage.php:69
 msgid "Webhook URL"
 msgstr ""
 
-#: src/OptionsPage.php:77
+#: src/OptionsPage.php:75
 msgid "Add this URL as a webhook in Carman, under the company profile, to update this website as soon as something changes in Carman."
 msgstr ""
 
-#: src/OptionsPage.php:82
+#: src/OptionsPage.php:80
 msgid "Webhook signing secret"
 msgstr ""
 
-#: src/OptionsPage.php:85
+#: src/OptionsPage.php:83
 msgid "The signing secret of the webhook in Carman."
 msgstr ""
 
-#: src/OptionsPage.php:89
+#: src/OptionsPage.php:87
 msgid "Filters"
 msgstr ""
 
-#: src/OptionsPage.php:92
+#: src/OptionsPage.php:90
 msgid "Filters in the vehicle overview. Vehicles match a filter when they have at least one of the selected options."
 msgstr ""
 
-#: src/OptionsPage.php:94
+#: src/OptionsPage.php:92
 msgid "Add filter"
 msgstr ""
 
-#: src/OptionsPage.php:98
+#: src/OptionsPage.php:96
 msgid "Label"
 msgstr ""
 
-#: src/OptionsPage.php:102
+#: src/OptionsPage.php:100
 msgid "e.g. Fuel"
 msgstr ""
 
-#: src/OptionsPage.php:106
+#: src/OptionsPage.php:104
 msgid "Options"
 msgstr ""
 
@@ -401,6 +401,10 @@ msgstr ""
 
 #: src/PostTypes/ShippingCost.php:20
 msgid "Shipping costs"
+msgstr ""
+
+#: src/Providers/CarmanClientServiceProvider.php:85
+msgid "Visit <a href=\"%s\" target=\"_blank\">Carman</a> to make changes to your inventory"
 msgstr ""
 
 #: src/Sync/Indicator.php:43

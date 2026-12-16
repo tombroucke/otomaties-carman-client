@@ -309,7 +309,7 @@ msgid "Title"
 msgstr "Titel"
 
 #: src/Abstracts/PostType.php:98
-#: src/OptionsPage.php:21
+#: src/OptionsPage.php:19
 msgid "Carman"
 msgstr "Carman"
 
@@ -437,52 +437,52 @@ msgstr "Huur vandaag je %s"
 msgid "Pickup in %1$s on %2$s, return in %3$s on %4$s"
 msgstr "Afhalen in %1$s op %2$s, inleveren in %3$s op %4$s"
 
-#: src/OptionsPage.php:20
-#: src/OptionsPage.php:30
+#: src/OptionsPage.php:18
+#: src/OptionsPage.php:28
 msgid "Carman settings"
 msgstr "Carman-instellingen"
 
-#: src/OptionsPage.php:34
+#: src/OptionsPage.php:32
 msgid "Booking page"
 msgstr "Reservatiepagina"
 
-#: src/OptionsPage.php:71
+#: src/OptionsPage.php:69
 msgid "Webhook URL"
 msgstr "Webhook-URL"
 
-#: src/OptionsPage.php:77
+#: src/OptionsPage.php:75
 msgid "Add this URL as a webhook in Carman, under the company profile, to update this website as soon as something changes in Carman."
 msgstr "Voeg deze URL als webhook toe in Carman, onder het bedrijfsprofiel, om deze website bij te werken zodra er iets verandert in Carman."
 
-#: src/OptionsPage.php:82
+#: src/OptionsPage.php:80
 msgid "Webhook signing secret"
 msgstr "Ondertekeningsgeheim van de webhook"
 
-#: src/OptionsPage.php:85
+#: src/OptionsPage.php:83
 msgid "The signing secret of the webhook in Carman."
 msgstr "Het ondertekeningsgeheim van de webhook in Carman."
 
-#: src/OptionsPage.php:89
+#: src/OptionsPage.php:87
 msgid "Filters"
 msgstr "Filters"
 
-#: src/OptionsPage.php:92
+#: src/OptionsPage.php:90
 msgid "Filters in the vehicle overview. Vehicles match a filter when they have at least one of the selected options."
 msgstr "Filters in het voertuigoverzicht. Een voertuig voldoet aan een filter als het minstens één van de geselecteerde opties heeft."
 
-#: src/OptionsPage.php:94
+#: src/OptionsPage.php:92
 msgid "Add filter"
 msgstr "Filter toevoegen"
 
-#: src/OptionsPage.php:98
+#: src/OptionsPage.php:96
 msgid "Label"
 msgstr "Label"
 
-#: src/OptionsPage.php:102
+#: src/OptionsPage.php:100
 msgid "e.g. Fuel"
 msgstr "bv. Brandstof"
 
-#: src/OptionsPage.php:106
+#: src/OptionsPage.php:104
 msgid "Options"
 msgstr "Opties"
 
@@ -603,11 +603,11 @@ msgstr "Opmerkingen (optioneel)"
 msgid "Enter discount code"
 msgstr "Voer kortingscode in"
 
-#: src/OptionsPage.php:43
+#: src/OptionsPage.php:41
 msgid "Contact page"
 msgstr "Contactpagina"
 
-#: src/OptionsPage.php:49
+#: src/OptionsPage.php:47
 msgid "Linked from the reservation form when the rental period is longer than the vehicle has prices for."
 msgstr "Wordt gelinkt in het reservatieformulier wanneer de huurperiode langer is dan de prijzen van het voertuig."
 
@@ -627,7 +627,7 @@ msgstr "Meer over lange termijn verhuur"
 msgid "Our shortlease vehicles"
 msgstr "Onze shortlease voertuigen"
 
-#: src/OptionsPage.php:53
+#: src/OptionsPage.php:51
 msgid "Shortlease page"
 msgstr "Shortleasepagina"
 
@@ -707,7 +707,7 @@ msgstr ":Attribute moet minstens :min zijn."
 msgid ":Attribute may not be longer than :max characters."
 msgstr ":Attribute mag niet langer zijn dan :max tekens."
 
-#: src/OptionsPage.php:59
+#: src/OptionsPage.php:57
 msgid "Linked at the bottom of the booking form, and from the reservation form when the rental period is longer than the vehicle has prices for."
 msgstr "Wordt onderaan het boekingsformulier gelinkt, en in het reservatieformulier wanneer de huurperiode langer is dan de prijzen van het voertuig."
 
@@ -716,14 +716,18 @@ msgstr "Wordt onderaan het boekingsformulier gelinkt, en in het reservatieformul
 msgid "From %s/month"
 msgstr "Vanaf %s/maand"
 
-#: src/OptionsPage.php:63
+#: src/OptionsPage.php:61
 msgid "Shortlease form"
 msgstr "Shortleaseformulier"
 
-#: src/OptionsPage.php:67
+#: src/OptionsPage.php:65
 msgid "Shortcode of the form on the shortlease page of a vehicle."
 msgstr "Shortcode van het formulier op de shortleasepagina van een voertuig."
 
 #: resources/views/livewire/vehicle-overview.blade.php:63
 msgid "Request a quote"
 msgstr "Offerte aanvragen"
+
+#: src/Providers/CarmanClientServiceProvider.php:85
+msgid "Visit <a href=\"%s\" target=\"_blank\">Carman</a> to make changes to your inventory"
+msgstr "Ga naar <a href=\"%s\" target=\"_blank\">Carman</a> om je voorraad aan te passen"
