@@ -420,16 +420,11 @@
                       >@svg('fas-angle-right', ['height' => '1em', 'aria-hidden' => 'true']) {{ __('Contact us', 'otomaties-carman-client') }}</a>
                     @endif
 
-                    @if ($shortlease && $links['shortlease'])
+                    @if ($links['shortlease'])
                       <a
                         class="d-inline-block link-secondary small mt-3"
                         href="{{ $links['shortlease'] }}"
-                      >{{ __('More about shortlease', 'otomaties-carman-client') }} @svg('fas-angle-right', ['height' => '1em', 'aria-hidden' => 'true'])</a>
-                    @elseif ($links['long_term_rental'])
-                      <a
-                        class="d-inline-block link-secondary small mt-3"
-                        href="{{ $links['long_term_rental'] }}"
-                      >{{ __('More about long term rental', 'otomaties-carman-client') }} @svg('fas-angle-right', ['height' => '1em', 'aria-hidden' => 'true'])</a>
+                      >{{ $shortlease ? __('More about shortlease', 'otomaties-carman-client') : __('More about long term rental', 'otomaties-carman-client') }} @svg('fas-angle-right', ['height' => '1em', 'aria-hidden' => 'true'])</a>
                     @endif
                   </div>
                 @elseif ($this->quoteFailed)

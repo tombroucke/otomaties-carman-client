@@ -461,9 +461,10 @@ class ReservationForm extends Component
     }
 
     /**
-     * Urls of the contact, long term rental and shortlease page from the Carman settings, for rentals longer than the price table
+     * Urls of the contact and shortlease page from the Carman settings, for rentals longer than the price table.
+     * Vehicles that are available for shortlease link to their own shortlease page.
      *
-     * @return array{contact: string|null, long_term_rental: string|null, shortlease: string|null}
+     * @return array{contact: string|null, shortlease: string|null}
      */
     #[Computed]
     public function longRentalLinks(): array
@@ -472,8 +473,7 @@ class ReservationForm extends Component
 
         return [
             'contact' => $url('contact_page'),
-            'long_term_rental' => $url('long_term_rental_page'),
-            'shortlease' => $url('shortlease_page'),
+            'shortlease' => ($this->car['is_available_for_short_lease'] ?? false) ? $this->car['shortlease_url'] : $url('shortlease_page'),
         ];
     }
 

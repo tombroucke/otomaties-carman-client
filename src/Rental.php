@@ -155,9 +155,14 @@ class Rental
 
     public function vehicles(?string $category = null): Collection
     {
-        $this->vehicles ??= $this->allVehicles();
+        // Vehicles requested before the post type is registered, e.g. in block fields on acf/init, would get plain
+        // ?p= urls, so they're only kept once it is
+        $vehicles = $this->vehicles ?? $this->allVehicles();
+        if (post_type_exists(Car::POST_TYPE)) {
+            $this->vehicles = $vehicles;
+        }
 
-        return $this->vehicles
+        return $vehicles
             ->when($category, fn ($vehicles) => $vehicles->where('category', $category))
             ->values();
     }
@@ -188,6 +193,7 @@ class Rental
                     'carman_id' => $car['id'],
                     'post_id' => $post->ID,
                     'url' => get_permalink($post),
+                    'shortlease_url' => Car::shortleaseUrl($post),
                     'category' => $categorySlugs->get($car['car_category_id']),
                     'name' => $post->post_title,
                     'subtitle' => $car['subtitle'] ?? null,
@@ -200,6 +206,13 @@ class Rental
                         : null,
                     'prices' => $prices->all(),
                     'price_table' => $car['prices'] ?? [],
+                    'short_lease_prices' => collect($car['short_lease_prices'] ?? [])
+                        ->sortBy('sort_order')
+                        ->values()
+                        ->all(),
+                    'short_lease_price_per_month' => collect($car['short_lease_prices'] ?? [])
+                        ->where('period_unit', 'month')
+                        ->min(fn (array $price) => (float) $price['price']),
                     'hide_price_table' => (bool) ($car['hide_price_table'] ?? false),
                     'hide_insurance' => (bool) ($car['hide_insurance'] ?? false),
                     'deposit' => (float) ($car['deposit'] ?? 0),

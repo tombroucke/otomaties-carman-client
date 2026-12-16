@@ -1,6 +1,6 @@
-@props(['vehicle'])
+@props(['vehicle', 'type' => 'rental'])
 
-@php($price = $vehicle['price_per_day'])
+@php($price = $type === 'shortlease' ? $vehicle['short_lease_price_per_month'] : $vehicle['price_per_day'])
 
 <div
   {{ $attributes->class(['card vehicle-card h-100 bg-light d-flex flex-column justify-content-between position-relative']) }}
@@ -24,8 +24,14 @@
         </div>
         @if ($price)
           <span class="badge bg-primary rounded-pill position-absolute end-0 top-0 m-3">
-            {{-- translators: %s: price per day --}}
-            {{ sprintf(__('From %s/day', 'otomaties-carman-client'), '€' . number_format_i18n($price, fmod($price, 1) ? 2 : 0)) }}
+            @php($formattedPrice = '€' . number_format_i18n($price, fmod($price, 1) ? 2 : 0))
+            @if ($type === 'shortlease')
+              {{-- translators: %s: price per month --}}
+              {{ sprintf(__('From %s/month', 'otomaties-carman-client'), $formattedPrice) }}
+            @else
+              {{-- translators: %s: price per day --}}
+              {{ sprintf(__('From %s/day', 'otomaties-carman-client'), $formattedPrice) }}
+            @endif
           </span>
         @endif
       </div>
@@ -35,7 +41,7 @@
       <h3>
         <a
           class="stretched-link text-reset text-decoration-none"
-          href="{{ $vehicle['url'] }}"
+          href="{{ $type === 'shortlease' ? $vehicle['shortlease_url'] : $vehicle['url'] }}"
         >{{ $vehicle['name'] }}</a>
       </h3>
 

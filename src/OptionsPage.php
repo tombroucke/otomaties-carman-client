@@ -49,16 +49,6 @@ class OptionsPage
                     'instructions' => __('Linked from the reservation form when the rental period is longer than the vehicle has prices for.', 'otomaties-carman-client'),
                 ],
                 [
-                    'key' => 'field_carman_client_long_term_rental_page',
-                    'label' => __('Long term rental page', 'otomaties-carman-client'),
-                    'name' => 'long_term_rental_page',
-                    'type' => 'post_object',
-                    'post_type' => ['page'],
-                    'return_format' => 'object',
-                    'allow_null' => 1,
-                    'instructions' => __('Linked from the reservation form when the rental period is longer than the vehicle has prices for.', 'otomaties-carman-client'),
-                ],
-                [
                     'key' => 'field_carman_client_shortlease_page',
                     'label' => __('Shortlease page', 'otomaties-carman-client'),
                     'name' => 'shortlease_page',
@@ -66,7 +56,15 @@ class OptionsPage
                     'post_type' => ['page'],
                     'return_format' => 'object',
                     'allow_null' => 1,
-                    'instructions' => __('Linked at the bottom of the booking form.', 'otomaties-carman-client'),
+                    'instructions' => __('Linked at the bottom of the booking form, and from the reservation form when the rental period is longer than the vehicle has prices for.', 'otomaties-carman-client'),
+                ],
+                [
+                    'key' => 'field_carman_client_shortlease_form',
+                    'label' => __('Shortlease form', 'otomaties-carman-client'),
+                    'name' => 'shortlease_form',
+                    'type' => 'text',
+                    'placeholder' => '[hf_form slug="shortlease"]',
+                    'instructions' => __('Shortcode of the form on the shortlease page of a vehicle.', 'otomaties-carman-client'),
                 ],
                 [
                     'key' => 'field_carman_client_webhook_url',

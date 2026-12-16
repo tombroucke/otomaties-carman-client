@@ -6,6 +6,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\Locked;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -24,10 +25,11 @@ class VehicleOverview extends Component
     public array $options = [];
 
     /**
-     * Only show vehicles that are available for shortlease
+     * Which vehicles are shown: 'rental' for vehicles that are not available for shortlease, 'shortlease' for
+     * vehicles that are
      */
-    #[Url]
-    public bool $shortlease = false;
+    #[Locked]
+    public string $type = 'rental';
 
     /**
      * Booking details from the booking form
@@ -35,8 +37,9 @@ class VehicleOverview extends Component
     #[Url]
     public array $booking = [];
 
-    public function mount(string $category = ''): void
+    public function mount(string $category = '', string $type = 'rental'): void
     {
+        $this->type = $type === 'shortlease' ? 'shortlease' : 'rental';
         $category = $this->category ?: $category;
         $this->category = Rental::category($category) ? $category : '';
         $this->ensureCategory();
@@ -44,19 +47,14 @@ class VehicleOverview extends Component
     }
 
     /**
-     * Shortlease vehicles are shown for all categories when no category is chosen, e.g. when linking to
-     * ?shortlease=1. Without the shortlease filter, the first category is shown.
+     * Shortlease vehicles are shown for all categories when no category is chosen. For rental vehicles, the
+     * first category is shown.
      */
     private function ensureCategory(): void
     {
-        if ($this->category === '' && ! $this->shortlease) {
+        if ($this->category === '' && $this->type === 'rental') {
             $this->category = Rental::categories()->value('slug');
         }
-    }
-
-    public function updatedShortlease(): void
-    {
-        $this->ensureCategory();
     }
 
     #[On('category-changed')]
@@ -82,7 +80,7 @@ class VehicleOverview extends Component
 
     public function resetFilters(): void
     {
-        $this->reset('options', 'shortlease');
+        $this->reset('options');
         $this->ensureCategory();
         $this->initializeFilters();
     }
@@ -144,16 +142,23 @@ class VehicleOverview extends Component
     }
 
     /**
-     * Vehicles with at least one of the selected options of every filter, and available for shortlease when
-     * the shortlease filter is checked
+     * Vehicles of the current category and type, before filtering
+     */
+    private function vehiclesOfType(): Collection
+    {
+        return Rental::vehicles($this->category)
+            ->where('is_available_for_short_lease', $this->type === 'shortlease');
+    }
+
+    /**
+     * Vehicles with at least one of the selected options of every filter
      */
     #[Computed]
     public function vehicles(): Collection
     {
         $selected = collect($this->options)->filter();
 
-        return Rental::vehicles($this->category)
-            ->when($this->shortlease, fn (Collection $vehicles) => $vehicles->where('is_available_for_short_lease', true))
+        return $this->vehiclesOfType()
             ->filter(fn (array $vehicle) => $selected->every(
                 fn (array $options) => array_intersect($options, $vehicle['options']) !== []
             ))
@@ -162,28 +167,24 @@ class VehicleOverview extends Component
 
     /**
      * The page of a vehicle, with the booking to prefill its rental period. The vehicle is fixed on its page.
+     * Shortlease vehicles link to their shortlease page, which has no rental period.
      */
     public function vehicleUrl(array $vehicle): string
     {
+        if ($this->type === 'shortlease') {
+            return $vehicle['shortlease_url'];
+        }
+
         return BookingQuery::url($vehicle['url'], Arr::except($this->booking, 'vehicle'));
     }
 
     /**
-     * The shortlease filter is only shown when the current category has vehicles that are available for shortlease
-     */
-    #[Computed]
-    public function hasShortlease(): bool
-    {
-        return Rental::vehicles($this->category)->contains('is_available_for_short_lease', true);
-    }
-
-    /**
-     * Filters from the Carman settings, limited to the options available in the current category
+     * Filters from the Carman settings, limited to the options available in the current category and type
      */
     #[Computed]
     public function filters(): Collection
     {
-        $availableOptions = Rental::vehicles($this->category)->pluck('options')->flatten()->unique();
+        $availableOptions = $this->vehiclesOfType()->pluck('options')->flatten()->unique();
         $options = Rental::options();
 
         return Rental::filters()
