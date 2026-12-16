@@ -24,13 +24,13 @@ trait HasRentalPeriod
 
     public string $pickupHour = '';
 
-    public string $pickupMinute = '';
+    public string $pickupMinute = '00';
 
     public string $returnDate = '';
 
     public string $returnHour = '';
 
-    public string $returnMinute = '';
+    public string $returnMinute = '00';
 
     protected function rentalPeriodRules(): array
     {

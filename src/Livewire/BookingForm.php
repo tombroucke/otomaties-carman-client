@@ -25,7 +25,7 @@ class BookingForm extends Component
     public string $vehicle = '';
 
     /**
-     * The submitted booking, kept in the url so the page can be refreshed or shared
+     * The booking, kept in the url so the page can be refreshed or shared
      */
     #[Url]
     public array $booking = [];
@@ -39,27 +39,15 @@ class BookingForm extends Component
     #[Locked]
     public string $bookingPageUrl = '';
 
-    #[Locked]
-    public bool $onBookingPage = false;
-
     /**
-     * Whether submitting redirects to the booking page. Without redirect, the booking is dispatched to the
-     * components on the page, e.g. a reservation form.
+     * Whether submitting redirects to the booking page. Without redirect, e.g. on the booking page itself, there is
+     * no submit button and every change is dispatched to the components on the page, e.g. a reservation form.
      */
     #[Locked]
     public bool $redirect = true;
 
-    /**
-     * Whether the vehicle can be chosen. Hide it when the vehicle is chosen elsewhere, e.g. in a vehicle overview.
-     */
-    #[Locked]
-    public bool $showVehicle = true;
-
-    public function mount(string $category = '', string $shortleaseUrl = '', bool $redirect = true, bool $showVehicle = true): void
+    public function mount(string $category = '', string $shortleaseUrl = '', bool $redirect = true): void
     {
-        $this->redirect = $redirect;
-        $this->showVehicle = $showVehicle;
-
         $category = $this->category ?: $category;
         $this->category = Rental::category($category) ? $category : Rental::categories()->value('slug');
         $shortleasePage = get_field('shortlease_page', 'option');
@@ -68,14 +56,11 @@ class BookingForm extends Component
         $bookingPage = get_field('booking_page', 'option');
         if ($bookingPage) {
             $this->bookingPageUrl = get_permalink($bookingPage);
-            $this->onBookingPage = get_queried_object_id() === $bookingPage->ID;
         }
+
+        $this->redirect = $redirect && $this->bookingPageUrl && get_queried_object_id() !== $bookingPage->ID;
 
         $this->fill(BookingQuery::sanitize($this->booking));
-
-        if (! $this->showVehicle) {
-            $this->reset('vehicle');
-        }
     }
 
     public function selectCategory(string $category): void
@@ -88,13 +73,42 @@ class BookingForm extends Component
         $this->reset('vehicle');
         $this->resetValidation();
         $this->dispatch('category-changed', category: $category);
+
+        if (! $this->redirect) {
+            $this->dispatchBooking();
+        }
     }
 
     /**
-     * Update the components on the page (e.g. the vehicle overview or a reservation form), or redirect to the booking page
+     * Without redirect, every change updates the components on the page
+     */
+    public function updated(string $property): void
+    {
+        if ($this->redirect || ! in_array($property, BookingQuery::FIELDS, true)) {
+            return;
+        }
+
+        $this->resetValidation($property);
+        $this->dispatchBooking();
+    }
+
+    private function dispatchBooking(): void
+    {
+        $booking = $this->only(BookingQuery::FIELDS);
+
+        $this->booking = BookingQuery::filter($booking);
+        $this->dispatch('booking-updated', category: $this->category, booking: $booking);
+    }
+
+    /**
+     * Redirect to the booking page with the booking
      */
     public function submit(): void
     {
+        if (! $this->redirect) {
+            return;
+        }
+
         $this->validate();
 
         if (! $this->validateRentalPeriodOrder()) {
@@ -102,13 +116,6 @@ class BookingForm extends Component
         }
 
         $booking = $this->only(BookingQuery::FIELDS);
-
-        if ($this->onBookingPage || ! $this->redirect) {
-            $this->booking = BookingQuery::filter($booking);
-            $this->dispatch('booking-updated', category: $this->category, booking: $booking);
-
-            return;
-        }
 
         $this->redirect(BookingQuery::url(add_query_arg('category', $this->category, $this->bookingPageUrl), $booking));
     }
@@ -126,7 +133,7 @@ class BookingForm extends Component
     protected function rules(): array
     {
         return [
-            ...($this->showVehicle ? ['vehicle' => ['required', Rule::in($this->vehicles()->pluck('id'))]] : []),
+            'vehicle' => ['required', Rule::in($this->vehicles()->pluck('id'))],
             ...$this->rentalPeriodRules(),
         ];
     }

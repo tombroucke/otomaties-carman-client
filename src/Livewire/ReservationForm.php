@@ -124,9 +124,20 @@ class ReservationForm extends Component
 
         $vehicle = $booking['vehicle'] ?? '';
 
-        if (! $this->fixedVehicle && $vehicle !== $this->vehicle) {
-            $this->selectVehicle($vehicle);
+        if ($this->fixedVehicle || $vehicle === $this->vehicle) {
+            return;
         }
+
+        // E.g. when another category is chosen in the booking form
+        if ($vehicle === '') {
+            $this->reset('vehicle', 'accessories');
+            unset($this->car, $this->maxRentalDays, $this->availableAccessories, $this->insurances);
+            $this->insurance = '';
+
+            return;
+        }
+
+        $this->selectVehicle($vehicle);
     }
 
     /**
