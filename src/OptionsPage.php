@@ -2,10 +2,8 @@
 
 namespace Otomaties\CarmanClient;
 
-use Illuminate\Support\Facades\Blade;
 use Otomaties\CarmanClient\PostTypes\CarOption;
 use Otomaties\CarmanClient\Sync\Webhook;
-use Otomaties\WpFluentHooks\Action;
 
 /**
  * Top-level "Carman" menu, which also holds the Carman post types

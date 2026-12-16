@@ -76,17 +76,15 @@ class CarmanClientServiceProvider extends ServiceProvider
                 (new OptionsPage)->register();
             });
 
-
-
         Action::hook('admin_notices')
-            ->when(fn() => get_current_screen()?->id === 'toplevel_page_carman-client-settings')
-            ->register(function() {
+            ->when(fn () => get_current_screen()?->id === 'toplevel_page_carman-client-settings')
+            ->register(function () {
                 echo view('carman-client::partials.notice', [
                     'type' => 'warning',
                     'message' => sprintf(
-                        __('Visit <a href="%s" target="_blank">Carman</a> to make changes to your inventory', 'sage'),
+                        __('Visit <a href="%s" target="_blank">Carman</a> to make changes to your inventory', 'otomaties-carman-client'),
                         Carman::url()
-                        )
+                    ),
                 ]);
             });
 
